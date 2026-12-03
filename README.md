@@ -23,7 +23,7 @@ Built on a Retrieval-Augmented Generation (RAG) pipeline: local sentence embeddi
 | --- | --- |
 | Frontend | React 19, Vite 7, **Tailwind CSS v4**, **shadcn/ui-style components on Radix UI**, Motion, Sonner, cmdk, Lucide, Geist font |
 | Backend | Node.js, Express 5, Mongoose 9, JWT + bcrypt, Multer, Helmet, express-rate-limit |
-| AI | `Xenova/all-MiniLM-L6-v2` embeddings (runs locally on the server), Groq `openai/gpt-oss-120b` for generation (automatic fallback if a model is retired) |
+| AI | `Xenova/all-MiniLM-L6-v2` embeddings (runs locally on the server via Transformers.js), Groq `openai/gpt-oss-120b` for generation (automatic fallback if a model is retired) |
 | Search | MongoDB Atlas `$vectorSearch` when available, automatic fallback to in-app cosine similarity |
 
 ## Quick start
@@ -134,13 +134,13 @@ frontend/src/
 npm test
 ```
 
-Runs 58 backend tests (Node's built-in test runner) against the real Express app, an in-memory MongoDB and the real embedding model — no network or API key needed. They cover:
+Runs 62 backend tests (Node's built-in test runner) against the real Express app, an in-memory MongoDB and the real embedding model — no network or API key needed. They cover:
 
 - **Auth** — validation, duplicate/racing sign-ups, case-insensitive login, expired/forged tokens, brute-force limiting
 - **Documents** — real PDF/DOCX/TXT/MD extraction, non-ASCII names, type/size/count/storage limits, isolation between users, cleanup when deleted mid-processing
 - **Chat** — SSE event order, persistence, scoping, cross-user isolation, greetings, stop/abort, rate limiting
 - **Accounts** — analytics, profile, password change, full cascade on account deletion
-- **Units** — chunking, text extraction (including a regression test for PDF parsing during model load), citation normalization
+- **Units** — chunking, text extraction (including a regression test for PDF parsing during model load), citation normalization, ObjectId validation (malformed IDs return 404 before any query runs)
 
 ## Scripts
 
