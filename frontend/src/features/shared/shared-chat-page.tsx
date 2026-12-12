@@ -22,7 +22,7 @@ export default function SharedChatPage() {
       <header className="sticky top-0 z-10 border-b border-rule bg-paper/90 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-[78rem] items-center gap-4 px-4 sm:px-6 xl:px-10">
           <Link to="/" aria-label="DocQuery home"><Logo /></Link>
-          <span className="hidden font-mono text-[0.7rem] text-ink-faint sm:inline">shared chat · read only</span>
+          <span className="hidden font-mono text-label text-ink-faint sm:inline">shared chat · read only</span>
           <Button asChild variant="primary" size="sm" className="ml-auto"><Link to="/signup">Ask your own documents</Link></Button>
         </div>
       </header>

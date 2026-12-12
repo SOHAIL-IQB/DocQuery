@@ -11,7 +11,7 @@ import { excerpt } from '@/features/chat/evidence';
 
 const itemClass =
   'flex cursor-pointer items-center gap-2.5 rounded-sm px-3 py-2 text-sm text-ink-soft data-[selected=true]:bg-paper-sunk data-[selected=true]:text-ink [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-ink-faint';
-const groupClass = '[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-3 [&_[cmdk-group-heading]]:pb-1 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[0.66rem] [&_[cmdk-group-heading]]:tracking-wide [&_[cmdk-group-heading]]:text-blue [&_[cmdk-group-heading]]:uppercase';
+const groupClass = '[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-3 [&_[cmdk-group-heading]]:pb-1 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-label [&_[cmdk-group-heading]]:tracking-wide [&_[cmdk-group-heading]]:text-blue [&_[cmdk-group-heading]]:uppercase';
 
 const matches = (text: string, q: string) => text.toLowerCase().includes(q.toLowerCase());
 
@@ -59,7 +59,7 @@ export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenCh
           <Command shouldFilter={false} loop label="Search DocQuery">
             <div className="flex items-center gap-2 border-b border-rule px-4">
               <TextSearch className="size-4 text-ink-faint" aria-hidden="true" />
-              <Command.Input value={query} onValueChange={setQuery} placeholder="Search chats, documents and passages…" className="h-13 flex-1 bg-transparent text-[0.95rem] outline-none" />
+              <Command.Input value={query} onValueChange={setQuery} placeholder="Search chats, documents and passages…" className="h-13 flex-1 bg-transparent text-body-sm outline-none" />
               {passages.isFetching && <Spinner className="text-ink-faint" />}
             </div>
             <Command.List className="max-h-[min(60vh,28rem)] overflow-y-auto p-1.5">
@@ -79,11 +79,11 @@ export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenCh
                     <Command.Item key={`${s.documentId}-${s.chunkIndex}`} value={`passage-${s.documentId}-${s.chunkIndex}`} onSelect={() => go(`/app/library?doc=${s.documentId}`)} className={`${itemClass} items-start`}>
                       <FileText className="mt-0.5" />
                       <span className="min-w-0">
-                        <span className="block truncate text-[0.8125rem] font-medium text-ink">
+                        <span className="block truncate text-meta font-medium text-ink">
                           {s.fileName}
-                          {s.page ? <span className="font-mono text-[0.7rem] font-normal text-ink-faint"> · p. {s.page}</span> : null}
+                          {s.page ? <span className="font-mono text-label font-normal text-ink-faint"> · p. {s.page}</span> : null}
                         </span>
-                        <span className="line-clamp-2 font-serif text-[0.8125rem]">{excerpt(s.chunkText, deferred)}</span>
+                        <span className="line-clamp-2 font-serif text-meta">{excerpt(s.chunkText, deferred)}</span>
                       </span>
                     </Command.Item>
                   ))}

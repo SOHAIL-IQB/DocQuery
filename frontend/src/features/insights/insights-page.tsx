@@ -12,9 +12,9 @@ function Ledger({ rows }: { rows: Array<{ label: string; value: string; note?: s
     <dl className="grid">
       {rows.map((r) => (
         <div key={r.label} className="grid grid-cols-[1fr_auto] items-baseline gap-x-4 border-b border-rule py-2.5 last:border-0">
-          <dt className="text-[0.9rem] text-ink-soft">{r.label}</dt>
-          <dd className="font-mono text-[0.95rem] font-medium tabular">{r.value}</dd>
-          {r.note && <dd className="col-span-2 text-[0.75rem] text-ink-faint">{r.note}</dd>}
+          <dt className="text-small text-ink-soft">{r.label}</dt>
+          <dd className="font-mono text-body-sm font-medium tabular">{r.value}</dd>
+          {r.note && <dd className="col-span-2 text-label text-ink-faint">{r.note}</dd>}
         </div>
       ))}
     </dl>
@@ -23,7 +23,7 @@ function Ledger({ rows }: { rows: Array<{ label: string; value: string; note?: s
 
 const Panel = ({ title, children }: { title: string; children: React.ReactNode }) => (
   <section className="grid content-start gap-3 rounded-md border border-rule bg-paper-raised p-5">
-    <h2 className="font-mono text-[0.66rem] tracking-wide text-blue uppercase">{title}</h2>
+    <h2 className="font-mono text-label tracking-wide text-blue uppercase">{title}</h2>
     {children}
   </section>
 );
@@ -97,9 +97,9 @@ export default function InsightsPage() {
                       const max = data.topDocuments[0]!.citations;
                       return (
                         <li key={d.documentId} className="grid gap-1">
-                          <span className="flex items-baseline justify-between gap-3 text-[0.875rem]">
+                          <span className="flex items-baseline justify-between gap-3 text-small">
                             <Link to={`/app/library?doc=${d.documentId}`} className="truncate hover:text-blue">{d.fileName}</Link>
-                            <span className="font-mono text-[0.75rem] text-ink-faint tabular">{d.citations}</span>
+                            <span className="font-mono text-label text-ink-faint tabular">{d.citations}</span>
                           </span>
                           <span className="h-1.5 rounded-r-[4px] bg-blue" style={{ width: `${Math.max(4, (d.citations / max) * 100)}%` }} aria-hidden="true" />
                         </li>

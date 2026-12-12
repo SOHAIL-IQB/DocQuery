@@ -123,7 +123,7 @@ function ScriptView({ index, root, onMarked }: ScriptViewProps) {
       <div className="grid min-h-[13.5rem] content-start gap-4 sm:min-h-[12rem]">
         <p className="animate-[rise-in_400ms_var(--ease-out-expo)] text-[1.2rem] leading-snug font-semibold tracking-tight">{script.question}</p>
         {script.rewrite && phase !== 'ask' && (
-          <p className="animate-[fade-in_300ms_ease-out] font-mono text-[0.75rem] text-blue">→ searched as “{script.rewrite}”</p>
+          <p className="animate-[fade-in_300ms_ease-out] font-mono text-label text-blue">→ searched as “{script.rewrite}”</p>
         )}
         {(phase === 'ask' || phase === 'search') && <StageLine stage={phase === 'ask' ? 'rewriting' : 'searching'} sourceCount={0} />}
         {text && (
@@ -131,7 +131,7 @@ function ScriptView({ index, root, onMarked }: ScriptViewProps) {
             <DemoText text={text} streaming={phase === 'type'} />
           </div>
         )}
-        <p className={cn('font-mono text-[0.6875rem] text-ink-faint tabular transition-opacity duration-500', phase === 'marked' ? 'opacity-100' : 'opacity-0')}>
+        <p className={cn('font-mono text-label text-ink-faint tabular transition-opacity duration-500', phase === 'marked' ? 'opacity-100' : 'opacity-0')}>
           search {formatMs(script.metrics.retrievalMs)} · first word {formatMs(script.metrics.firstTokenMs)} · total {formatMs(script.metrics.totalMs)} · measured on a local run
         </p>
       </div>
@@ -144,12 +144,12 @@ function ScriptView({ index, root, onMarked }: ScriptViewProps) {
               className="animate-[rise-in_420ms_var(--ease-out-expo)] rounded-sm border border-rule bg-paper-raised p-3 shadow-sheet"
               style={{ animationDelay: `${i * 90}ms`, animationFillMode: 'backwards' }}
             >
-              <p className="flex items-baseline gap-2 text-[0.8125rem] font-medium">
-                <span className="font-mono text-[0.7rem] text-red tabular">{i + 1}</span>
+              <p className="flex items-baseline gap-2 text-meta font-medium">
+                <span className="font-mono text-label text-red tabular">{i + 1}</span>
                 <span className="truncate">{s.fileName}</span>
               </p>
-              <p className="mt-0.5 font-mono text-[0.66rem] text-ink-faint tabular">passage {s.chunkIndex + 1} · match {Math.round(s.score * 100)}%</p>
-              <p className="mt-2 font-serif text-[0.84rem] leading-relaxed text-ink-soft">{s.chunkText}</p>
+              <p className="mt-0.5 font-mono text-label text-ink-faint tabular">passage {s.chunkIndex + 1} · match {Math.round(s.score * 100)}%</p>
+              <p className="mt-2 font-serif text-small leading-relaxed text-ink-soft">{s.chunkText}</p>
             </li>
           ))}
       </ol>
@@ -192,14 +192,14 @@ export function ProofDemo() {
     >
       <ScriptView key={index} index={index} root={root} onMarked={onMarked} />
       <div className="col-span-2 col-start-1 mt-5 flex items-center gap-1 lg:col-span-1 lg:col-start-2">
-        <button type="button" onClick={() => setPaused((p) => !p)} className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-sm px-2 text-[0.8125rem] text-ink-faint hover:bg-paper-sunk hover:text-ink" aria-pressed={paused}>
+        <button type="button" onClick={() => setPaused((p) => !p)} className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-sm px-2 text-meta text-ink-faint hover:bg-paper-sunk hover:text-ink" aria-pressed={paused}>
           {paused ? <Play className="size-3.5" aria-hidden="true" /> : <Pause className="size-3.5" aria-hidden="true" />}
           {paused ? 'Resume replay' : 'Pause replay'}
         </button>
-        <button type="button" onClick={next} className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-sm px-2 text-[0.8125rem] text-ink-faint hover:bg-paper-sunk hover:text-ink">
+        <button type="button" onClick={next} className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-sm px-2 text-meta text-ink-faint hover:bg-paper-sunk hover:text-ink">
           <SkipForward className="size-3.5" aria-hidden="true" /> Next example
         </button>
-        <span className="ml-auto font-mono text-[0.66rem] text-ink-faint tabular">{index + 1}/{DEMO_SCRIPTS.length}</span>
+        <span className="ml-auto font-mono text-label text-ink-faint tabular">{index + 1}/{DEMO_SCRIPTS.length}</span>
       </div>
     </div>
   );

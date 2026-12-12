@@ -15,10 +15,10 @@ export function ActivityChart({ data }: { data: Insights['activity'] }) {
     <figure className="grid gap-3">
       <figcaption className="flex items-baseline justify-between gap-3">
         <span className="font-semibold">Questions asked</span>
-        <span className="font-mono text-[0.75rem] text-ink-faint tabular">{total} in 14 days</span>
+        <span className="font-mono text-label text-ink-faint tabular">{total} in 14 days</span>
       </figcaption>
       <div className="relative grid grid-cols-[2rem_1fr] gap-2">
-        <div className="relative font-mono text-[0.66rem] text-ink-faint tabular" style={{ height: H }} aria-hidden="true">
+        <div className="relative font-mono text-label text-ink-faint tabular" style={{ height: H }} aria-hidden="true">
           {ticks.map((t) => (
             <span key={t} className="absolute right-0 -translate-y-1/2" style={{ top: H - (t / max) * H }}>{t}</span>
           ))}
@@ -57,11 +57,11 @@ export function ActivityChart({ data }: { data: Insights['activity'] }) {
           </ol>
         </div>
       </div>
-      <div className="ml-10 flex justify-between font-mono text-[0.66rem] text-ink-faint" aria-hidden="true">
+      <div className="ml-10 flex justify-between font-mono text-label text-ink-faint" aria-hidden="true">
         <span>{fmtDay(data[0]!.date, { month: 'short', day: 'numeric' })}</span>
         <span>Today</span>
       </div>
-      <details className="text-[0.8125rem] text-ink-soft">
+      <details className="text-meta text-ink-soft">
         <summary className="cursor-pointer text-ink-faint hover:text-ink">Show as table</summary>
         <table className="mt-2 w-full text-left tabular">
           <thead><tr className="text-ink-faint"><th className="py-1 font-medium">Day</th><th className="py-1 font-medium">Questions</th></tr></thead>

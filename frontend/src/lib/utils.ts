@@ -1,5 +1,9 @@
 import { clsx, type ClassValue } from 'clsx';
-import { twMerge } from 'tailwind-merge';
+import { extendTailwindMerge } from 'tailwind-merge';
+
+// Teach tailwind-merge the custom type scale (styles/index.css); otherwise it reads `text-meta`
+// as a colour and drops the real colour class it appears with.
+const twMerge = extendTailwindMerge({ extend: { theme: { text: ['label', 'meta', 'small', 'body-sm'] } } });
 
 export const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 

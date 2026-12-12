@@ -13,7 +13,7 @@ const STAGES: Array<{ id: Stage; label: string }> = [
 export function StageLine({ stage, sourceCount }: { stage: Stage | null; sourceCount: number }) {
   const current = stage ? STAGES.findIndex((s) => s.id === stage) : 0;
   return (
-    <div role="status" aria-live="polite" className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[0.75rem] text-ink-faint">
+    <div role="status" aria-live="polite" className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-label text-ink-faint">
       {STAGES.map((s, i) => {
         const done = i < current;
         const now = i === current;
@@ -40,7 +40,7 @@ export function MetricsSlug({ metrics }: { metrics?: Metrics }) {
         `total ${formatMs(metrics.totalMs)}`,
       ].filter(Boolean);
   return (
-    <p className="font-mono text-[0.6875rem] text-ink-faint tabular">
+    <p className="font-mono text-label text-ink-faint tabular">
       {metrics.isCached && <span className="mr-1.5 rounded-xs bg-blue-wash px-1 py-px text-blue">cached</span>}
       {parts.join(' · ')}
       {metrics.query && <span title={metrics.query}> · searched as “{metrics.query.length > 60 ? `${metrics.query.slice(0, 60)}…` : metrics.query}”</span>}

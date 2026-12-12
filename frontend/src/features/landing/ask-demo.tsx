@@ -63,9 +63,9 @@ export function AskDemo({ id, compact }: { id: string; compact?: boolean }) {
         </Button>
       </form>
       {error ? (
-        <p role="alert" className="text-[0.8125rem] text-red">{error}</p>
+        <p role="alert" className="text-meta text-red">{error}</p>
       ) : (
-        <p className={cn('text-[0.8125rem] text-ink-faint', slow && 'text-ink-soft')} aria-live="polite">
+        <p className={cn('text-meta text-ink-faint', slow && 'text-ink-soft')} aria-live="polite">
           {slow
             ? 'The server is waking up (free hosting sleeps when idle). This can take up to a minute the first time.'
             : user
@@ -77,7 +77,7 @@ export function AskDemo({ id, compact }: { id: string; compact?: boolean }) {
         <ul className="grid gap-0.5 pt-1" aria-label="Sample questions">
           {SAMPLE_QUESTIONS.map((q) => (
             <li key={q}>
-              <button type="button" disabled={busy} onClick={() => ask(q)} className="group inline-flex cursor-pointer items-center gap-2 py-1 text-left text-[0.92rem] text-ink-soft transition-colors hover:text-ink disabled:opacity-50">
+              <button type="button" disabled={busy} onClick={() => ask(q)} className="group inline-flex cursor-pointer items-center gap-2 py-1 text-left text-body-sm text-ink-soft transition-colors hover:text-ink disabled:opacity-50">
                 <CornerDownRight className="size-4 text-blue transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                 {q}
               </button>

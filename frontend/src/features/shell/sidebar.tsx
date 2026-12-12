@@ -19,7 +19,7 @@ function ChatList({ onNavigate }: { onNavigate?: () => void }) {
   const { chatId } = useParams();
   const { data: chats, isLoading, hasNextPage, fetchNextPage, isFetchingNextPage } = useChats();
   if (isLoading) return <div className="grid gap-2 px-3">{[0, 1, 2].map((i) => <Skeleton key={i} className="h-7" />)}</div>;
-  if (!chats?.length) return <p className="px-3 text-[0.8125rem] text-ink-faint">Your chats will appear here.</p>;
+  if (!chats?.length) return <p className="px-3 text-meta text-ink-faint">Your chats will appear here.</p>;
   return (
     <ul className="grid grid-cols-1 gap-px">
       {chats.map((c) => (
@@ -29,7 +29,7 @@ function ChatList({ onNavigate }: { onNavigate?: () => void }) {
             onClick={onNavigate}
             aria-current={c._id === chatId ? 'page' : undefined}
             className={cn(
-              'flex items-center gap-2 rounded-sm px-3 py-1.5 text-[0.8125rem] text-ink-soft transition-colors hover:bg-paper-sunk hover:text-ink',
+              'flex items-center gap-2 rounded-sm px-3 py-1.5 text-meta text-ink-soft transition-colors hover:bg-paper-sunk hover:text-ink',
               c._id === chatId && 'bg-paper-sunk font-medium text-ink',
             )}
           >
@@ -60,7 +60,7 @@ function AccountMenu() {
         <button type="button" aria-label={`${user.name}, account menu`} className="flex w-full cursor-pointer items-center gap-2.5 rounded-sm p-2 text-left transition-colors hover:bg-paper-sunk">
           <Avatar name={user.name} avatar={user.avatar} />
           <span className="min-w-0 flex-1">
-            <span className="block truncate text-[0.8125rem] font-medium">{user.name}</span>
+            <span className="block truncate text-meta font-medium">{user.name}</span>
             <span className="block truncate text-xs text-ink-faint">{user.isDemo ? 'Demo workspace' : user.email}</span>
           </span>
           <MoreHorizontal className="size-4 text-ink-faint" aria-hidden="true" />
@@ -105,13 +105,13 @@ export function Sidebar({ onNavigate, onSearch }: { onNavigate?: () => void; onS
             <Icon className="size-4" aria-hidden="true" />
             {label}
             {to === '/app/library' && processing > 0 && (
-              <span className="ml-auto font-mono text-[0.68rem] text-red tabular" aria-label={`${processing} processing`}>{processing}<span className="ml-1 inline-block size-1.5 animate-pulse rounded-full bg-red align-middle" /></span>
+              <span className="ml-auto font-mono text-label text-red tabular" aria-label={`${processing} processing`}>{processing}<span className="ml-1 inline-block size-1.5 animate-pulse rounded-full bg-red align-middle" /></span>
             )}
           </NavLink>
         ))}
       </nav>
       <div className="min-h-0 flex-1 overflow-y-auto px-2">
-        <h2 className="px-3 pb-1.5 font-mono text-[0.66rem] tracking-wide text-blue uppercase">Chats</h2>
+        <h2 className="px-3 pb-1.5 font-mono text-label tracking-wide text-blue uppercase">Chats</h2>
         <ChatList onNavigate={onNavigate} />
       </div>
       <div className="border-t border-rule px-2 pt-2">

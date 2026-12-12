@@ -10,7 +10,7 @@ export function Avatar({ name, avatar, className }: { name: string; avatar: stri
   return (
     <span
       aria-hidden="true"
-      className={cn('inline-grid size-8 shrink-0 place-items-center rounded-sm text-[0.72rem] font-semibold text-white', className)}
+      className={cn('inline-grid size-8 shrink-0 place-items-center rounded-sm text-label font-semibold text-white', className)}
       style={{ background: FILLS[i] }}
     >
       {initials}

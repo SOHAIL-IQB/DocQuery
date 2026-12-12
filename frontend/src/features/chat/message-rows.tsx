@@ -88,7 +88,7 @@ export function FollowUps({ items, onAsk, disabled }: { items: string[]; onAsk: 
             type="button"
             disabled={disabled}
             onClick={() => onAsk(q)}
-            className="group flex cursor-pointer items-start gap-2 rounded-xs py-1 text-left text-[0.9rem] text-ink-soft transition-colors hover:text-ink disabled:cursor-default disabled:opacity-50"
+            className="group flex cursor-pointer items-start gap-2 rounded-xs py-1 text-left text-small text-ink-soft transition-colors hover:text-ink disabled:cursor-default disabled:opacity-50"
           >
             <CornerDownRight className="mt-0.5 size-4 shrink-0 text-blue transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             {q}

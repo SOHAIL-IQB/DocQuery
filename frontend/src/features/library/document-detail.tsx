@@ -20,7 +20,7 @@ export function DocumentDetail({ doc, onClose }: { doc: DocumentItem | null; onC
           {doc && (
             <div className="grid gap-6 p-6">
               <div className="grid gap-1.5 pr-8">
-                <p className="font-mono text-[0.7rem] text-ink-faint tabular">
+                <p className="font-mono text-label text-ink-faint tabular">
                   {docKind(doc)} · {formatBytes(doc.fileSize)}{doc.pageCount ? ` · ${plural(doc.pageCount, 'page')}` : ''}{doc.chunkCount ? ` · ${plural(doc.chunkCount, 'passage')}` : ''} · added {timeAgo(doc.createdAt)}
                 </p>
                 <D.Title className="text-xl leading-snug font-semibold tracking-tight break-words">{doc.fileName}</D.Title>
@@ -31,7 +31,7 @@ export function DocumentDetail({ doc, onClose }: { doc: DocumentItem | null; onC
                 )}
               </div>
               <section className="grid gap-2">
-                <h3 className="font-mono text-[0.66rem] tracking-wide text-blue uppercase">Summary</h3>
+                <h3 className="font-mono text-label tracking-wide text-blue uppercase">Summary</h3>
                 <D.Description asChild>
                   <p className="font-serif leading-relaxed text-ink-soft">
                     {doc.summary ?? (doc.status === 'Ready' ? 'No summary was generated for this document.' : doc.status === 'Failed' ? doc.error : 'Still reading…')}
@@ -40,19 +40,19 @@ export function DocumentDetail({ doc, onClose }: { doc: DocumentItem | null; onC
               </section>
               {!!doc.topics?.length && (
                 <section className="grid gap-2">
-                  <h3 className="font-mono text-[0.66rem] tracking-wide text-blue uppercase">Topics</h3>
+                  <h3 className="font-mono text-label tracking-wide text-blue uppercase">Topics</h3>
                   <ul className="flex flex-wrap gap-1.5">
-                    {doc.topics.map((t) => <li key={t} className="rounded-xs border border-rule px-2 py-0.5 text-[0.8125rem] text-ink-soft">{t}</li>)}
+                    {doc.topics.map((t) => <li key={t} className="rounded-xs border border-rule px-2 py-0.5 text-meta text-ink-soft">{t}</li>)}
                   </ul>
                 </section>
               )}
               {!!doc.suggestedQuestions?.length && doc.status === 'Ready' && (
                 <section className="grid gap-2">
-                  <h3 className="font-mono text-[0.66rem] tracking-wide text-blue uppercase">Ask this document</h3>
+                  <h3 className="font-mono text-label tracking-wide text-blue uppercase">Ask this document</h3>
                   <ul className="grid gap-1">
                     {doc.suggestedQuestions.map((q) => (
                       <li key={q}>
-                        <button type="button" onClick={() => askAbout(q)} className="group flex w-full cursor-pointer items-start gap-2 rounded-sm px-2 py-1.5 text-left text-[0.92rem] hover:bg-paper-sunk">
+                        <button type="button" onClick={() => askAbout(q)} className="group flex w-full cursor-pointer items-start gap-2 rounded-sm px-2 py-1.5 text-left text-body-sm hover:bg-paper-sunk">
                           <CornerDownRight className="mt-0.5 size-4 shrink-0 text-blue transition-transform group-hover:translate-x-0.5" aria-hidden="true" />{q}
                         </button>
                       </li>

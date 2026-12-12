@@ -36,11 +36,11 @@ export function SourceSlip({ source, answer, index, active, onSelect }: SourceSl
           <CitationRing n={index + 1} weight={source.score} active={active} animate={false} />
         </span>
         <span className="min-w-0 flex-1">
-          <span className="flex items-center gap-1.5 text-[0.8125rem] font-medium">
+          <span className="flex items-center gap-1.5 text-meta font-medium">
             <FileText className="size-3.5 shrink-0 text-ink-faint" aria-hidden="true" />
             <span className="truncate">{source.fileName}</span>
           </span>
-          <span className="mt-0.5 block font-mono text-[0.6875rem] text-ink-faint tabular">
+          <span className="mt-0.5 block font-mono text-label text-ink-faint tabular">
             {source.page ? `p. ${source.page} · ` : ''}passage {source.chunkIndex + 1} · match {Math.round(source.score * 100)}%
           </span>
         </span>
@@ -64,7 +64,7 @@ function Passage({ text, answer, open }: { text: string; answer: string; open: b
   const { sentences, best } = useMemo(() => findEvidence(plainText(text), answer), [text, answer]);
   const from = open || best < 1 ? 0 : best;
   return (
-    <p className={cn('px-2.5 pb-2.5 font-serif text-[0.84rem] leading-relaxed text-ink-soft whitespace-pre-line', !open && 'line-clamp-3')}>
+    <p className={cn('px-2.5 pb-2.5 font-serif text-small leading-relaxed text-ink-soft whitespace-pre-line', !open && 'line-clamp-3')}>
       {from > 0 && '… '}
       {sentences.slice(from).map((sentence, i) =>
         i + from === best ? (
@@ -88,7 +88,7 @@ export function SourceList({ sources, content, active, onSelect, className }: So
 
   return (
     <div className={className}>
-      <h3 className="mb-2 font-mono text-[0.6875rem] tracking-wide text-blue uppercase">
+      <h3 className="mb-2 font-mono text-label tracking-wide text-blue uppercase">
         {cited.size ? `Cited · ${cited.size} of ${sources.length}` : `Sources · ${sources.length}`}
       </h3>
       <ol className="grid gap-2">
@@ -97,7 +97,7 @@ export function SourceList({ sources, content, active, onSelect, className }: So
         ))}
       </ol>
       {(hidden > 0 || showAll) && sources.length > primary.size && (
-        <button type="button" onClick={() => setShowAll(!showAll)} className="mt-2 cursor-pointer rounded-xs px-1 py-0.5 font-mono text-[0.6875rem] text-ink-faint hover:text-ink" aria-expanded={showAll}>
+        <button type="button" onClick={() => setShowAll(!showAll)} className="mt-2 cursor-pointer rounded-xs px-1 py-0.5 font-mono text-label text-ink-faint hover:text-ink" aria-expanded={showAll}>
           {showAll ? 'Show cited only' : `+ ${hidden} more searched`}
         </button>
       )}

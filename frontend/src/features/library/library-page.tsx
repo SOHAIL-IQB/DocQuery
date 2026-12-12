@@ -18,17 +18,17 @@ import { DocumentDetail } from './document-detail';
 const DOC_LIMIT = 20;
 
 function Status({ doc }: { doc: DocumentItem }) {
-  if (doc.status === 'Ready') return <span className="text-[0.8125rem] text-ink-faint">{plural(doc.chunkCount ?? 0, 'passage')}</span>;
+  if (doc.status === 'Ready') return <span className="text-meta text-ink-faint">{plural(doc.chunkCount ?? 0, 'passage')}</span>;
   if (doc.status === 'Failed')
     return (
-      <span className="inline-flex items-center gap-1 text-[0.8125rem] text-red" title={doc.error}>
+      <span className="inline-flex items-center gap-1 text-meta text-red" title={doc.error}>
         <AlertCircle className="size-3.5" aria-hidden="true" /> Couldn’t read
       </span>
     );
   const pct = doc.progress ?? 0;
   return (
     <span className="grid w-28 gap-1" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={`Reading ${doc.fileName}`}>
-      <span className="font-mono text-[0.7rem] text-blue tabular">reading · {pct}%</span>
+      <span className="font-mono text-label text-blue tabular">reading · {pct}%</span>
       <span className="h-1 overflow-hidden rounded-full bg-paper-sunk">
         <span className="block h-full bg-blue transition-[width] duration-500 ease-out" style={{ width: `${Math.max(pct, 4)}%` }} />
       </span>
@@ -111,7 +111,7 @@ export default function LibraryPage() {
         <header className="flex flex-wrap items-end justify-between gap-4">
           <div className="grid gap-1">
             <h1 className="text-2xl font-semibold tracking-tight">Library</h1>
-            <p className="font-mono text-[0.75rem] text-ink-faint tabular">
+            <p className="font-mono text-label text-ink-faint tabular">
               {count}/{DOC_LIMIT} documents · {formatBytes(used)} of 50 MB
             </p>
           </div>
@@ -139,7 +139,7 @@ export default function LibraryPage() {
         ) : (
           <table className="w-full border-collapse text-left">
             <thead className="sr-only sm:not-sr-only">
-              <tr className="border-b border-rule-strong font-mono text-[0.66rem] tracking-wide text-blue uppercase">
+              <tr className="border-b border-rule-strong font-mono text-label tracking-wide text-blue uppercase">
                 <th className="w-full py-2 pr-3 font-medium">Document</th>
                 <th className="hidden py-2 pr-3 font-medium md:table-cell whitespace-nowrap">Type</th>
                 <th className="hidden py-2 pr-3 font-medium sm:table-cell whitespace-nowrap">Status</th>
@@ -151,17 +151,17 @@ export default function LibraryPage() {
               {documents!.map((d) => (
                 <tr key={d._id} className="group border-b border-rule transition-colors hover:bg-paper-sunk/60">
                   <td className="max-w-0 py-3 pr-3">
-                    <button type="button" onClick={() => setParams({ doc: d._id })} className="block w-full cursor-pointer truncate text-left text-[0.92rem] font-medium hover:text-blue">
+                    <button type="button" onClick={() => setParams({ doc: d._id })} className="block w-full cursor-pointer truncate text-left text-body-sm font-medium hover:text-blue">
                       {d.fileName}
                     </button>
-                    <span className="mt-0.5 block truncate text-[0.8125rem] text-ink-faint sm:hidden">{docKind(d)} · {d.status === 'Ready' ? plural(d.chunkCount ?? 0, 'passage') : d.status}</span>
-                    {d.summary && <span className="mt-0.5 hidden truncate text-[0.8125rem] text-ink-faint sm:block">{d.summary}</span>}
+                    <span className="mt-0.5 block truncate text-meta text-ink-faint sm:hidden">{docKind(d)} · {d.status === 'Ready' ? plural(d.chunkCount ?? 0, 'passage') : d.status}</span>
+                    {d.summary && <span className="mt-0.5 hidden truncate text-meta text-ink-faint sm:block">{d.summary}</span>}
                   </td>
-                  <td className="hidden py-3 pr-6 font-mono text-[0.75rem] whitespace-nowrap text-ink-soft tabular md:table-cell">
+                  <td className="hidden py-3 pr-6 font-mono text-label whitespace-nowrap text-ink-soft tabular md:table-cell">
                     {docKind(d)} · {formatBytes(d.fileSize)}{d.pageCount ? ` · ${d.pageCount}p` : ''}
                   </td>
                   <td className={cn('hidden py-3 pr-6 whitespace-nowrap sm:table-cell')}><Status doc={d} /></td>
-                  <td className="hidden py-3 pr-6 text-[0.8125rem] whitespace-nowrap text-ink-faint lg:table-cell">{timeAgo(d.createdAt)}</td>
+                  <td className="hidden py-3 pr-6 text-meta whitespace-nowrap text-ink-faint lg:table-cell">{timeAgo(d.createdAt)}</td>
                   <td className="py-3 text-right"><RowMenu doc={d} onRename={() => setRenaming(d)} /></td>
                 </tr>
               ))}

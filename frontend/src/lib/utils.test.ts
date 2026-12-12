@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { docKind, formatBytes, formatMs, plural } from './utils';
+import { cn, docKind, formatBytes, formatMs, plural } from './utils';
 
 describe('utils', () => {
+  it('keeps a colour class alongside a custom text size', () => {
+    expect(cn('text-on-red', 'text-meta')).toBe('text-on-red text-meta');
+    expect(cn('text-meta', 'text-label')).toBe('text-label');
+  });
   it('formats sizes', () => {
     expect(formatBytes(512)).toBe('512 B');
     expect(formatBytes(4200)).toBe('4.1 KB');

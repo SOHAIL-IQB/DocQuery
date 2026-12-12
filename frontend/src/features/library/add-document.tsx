@@ -57,11 +57,11 @@ function FileDrop({ onAdded }: { onAdded: (d: DocumentItem) => void }) {
       >
         <FileUp className={cn('size-6', drag ? 'text-red' : 'text-ink-faint')} aria-hidden="true" />
         <span className="font-medium">Drop files here or <span className="text-blue underline underline-offset-4">browse</span></span>
-        <span className="text-[0.8125rem] text-ink-faint">PDF, DOCX, TXT or Markdown · up to 10 MB each</span>
+        <span className="text-meta text-ink-faint">PDF, DOCX, TXT or Markdown · up to 10 MB each</span>
       </button>
       <input ref={input} type="file" accept={ACCEPT} multiple hidden onChange={(e) => { void send([...(e.target.files ?? [])]); e.target.value = ''; }} />
       {uploads.map((u) => (
-        <div key={u.name} className="grid gap-1.5 text-[0.8125rem]">
+        <div key={u.name} className="grid gap-1.5 text-meta">
           <span className="flex justify-between"><span className="truncate">{u.name}</span><span className="font-mono text-ink-faint tabular">{Math.round(u.progress * 100)}%</span></span>
           <span className="h-1 overflow-hidden rounded-full bg-paper-sunk"><span className="block h-full bg-blue transition-[width]" style={{ width: `${u.progress * 100}%` }} /></span>
         </div>

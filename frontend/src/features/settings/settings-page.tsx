@@ -18,7 +18,7 @@ function Section({ title, description, children }: { title: string; description?
     <section className="grid gap-5 border-t border-rule py-8 md:grid-cols-[14rem_1fr] md:gap-10">
       <div className="grid content-start gap-1">
         <h2 className="font-semibold">{title}</h2>
-        {description && <p className="text-[0.8125rem] text-ink-faint">{description}</p>}
+        {description && <p className="text-meta text-ink-faint">{description}</p>}
       </div>
       <div className="grid max-w-md gap-4">{children}</div>
     </section>
@@ -49,7 +49,7 @@ function Profile({ user }: { user: User }) {
     >
       <Field label="Name">{(p) => <Input {...p} value={name} maxLength={50} required onChange={(e) => setName(e.target.value)} />}</Field>
       <fieldset className="grid gap-2">
-        <legend className="mb-1.5 text-[0.8125rem] font-medium text-ink-soft">Avatar colour</legend>
+        <legend className="mb-1.5 text-meta font-medium text-ink-soft">Avatar colour</legend>
         <div className="flex flex-wrap gap-2">
           {AVATARS.map((a) => (
             <label key={a} className="cursor-pointer">

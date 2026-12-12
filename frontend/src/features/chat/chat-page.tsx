@@ -91,7 +91,7 @@ export default function ChatPage() {
       {chatId && data && (
         <header className="flex h-14 shrink-0 items-center gap-2 border-b border-rule px-4 pl-14 md:pl-6">
           {data.chat.isPinned && <Pin className="size-3.5 shrink-0 text-blue" aria-label="Pinned" />}
-          <h1 className="min-w-0 flex-1 truncate text-[0.95rem] font-semibold">{data.chat.title}</h1>
+          <h1 className="min-w-0 flex-1 truncate text-body-sm font-semibold">{data.chat.title}</h1>
           <ChatActions chat={data.chat} />
         </header>
       )}
@@ -156,7 +156,7 @@ export default function ChatPage() {
         <div className="shrink-0 px-4 pb-4 sm:px-6">
           <div className="mx-auto w-full max-w-3xl">
             <Composer onSend={send} onStop={stop} streaming={isStreaming} documents={documents} scope={scope} onScopeChange={setScope} autoFocus={!chatId} />
-            <p className="mt-2 text-center text-[0.72rem] text-ink-faint">Answers come only from your documents. Check the cited passages for anything important.</p>
+            <p className="mt-2 text-center text-label text-ink-faint">Answers come only from your documents. Check the cited passages for anything important.</p>
           </div>
         </div>
       )}

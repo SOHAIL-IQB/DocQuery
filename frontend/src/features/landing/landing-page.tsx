@@ -25,8 +25,8 @@ const MECHANISMS: Array<{ glyph: keyof typeof GLYPHS; title: string; body: strin
     body: 'Citations sit inside the answer, not in a list at the bottom. Click a mark to open the passage beside it; PDFs keep their page numbers. A heavier ring means a closer match.',
     spec: (
       <span className="flex items-center gap-4 text-[1rem]">
-        <span className="inline-flex items-center gap-1.5"><CitationRing n={1} weight={0.9} animate={false} /><span className="font-mono text-[0.68rem]">close</span></span>
-        <span className="inline-flex items-center gap-1.5"><CitationRing n={2} weight={0.2} animate={false} /><span className="font-mono text-[0.68rem]">loose</span></span>
+        <span className="inline-flex items-center gap-1.5"><CitationRing n={1} weight={0.9} animate={false} /><span className="font-mono text-label">close</span></span>
+        <span className="inline-flex items-center gap-1.5"><CitationRing n={2} weight={0.2} animate={false} /><span className="font-mono text-label">loose</span></span>
       </span>
     ),
   },
@@ -71,7 +71,7 @@ function Nav() {
   return (
     <header className={`${SHEET} flex h-16 items-center gap-6`}>
       <Link to="/" aria-label="DocQuery home"><Logo /></Link>
-      <nav aria-label="Main" className="ml-auto hidden items-center gap-6 text-[0.9rem] text-ink-soft md:flex">
+      <nav aria-label="Main" className="ml-auto hidden items-center gap-6 text-small text-ink-soft md:flex">
         <a href="#how" className="hover:text-ink">How it works</a>
         <a href="#formats" className="hover:text-ink">Formats</a>
         <a href={REPO} target="_blank" rel="noreferrer" className="hover:text-ink">GitHub</a>
@@ -125,7 +125,7 @@ export default function LandingPage() {
                   DocQuery reads your PDFs, Word files, web pages and notes, then answers questions in plain language. Every claim is marked with the passage it came from, down to the page.
                 </p>
               </div>
-              <p className="hidden self-end font-mono text-[0.7rem] leading-relaxed text-ink-faint lg:block">
+              <p className="hidden self-end font-mono text-label leading-relaxed text-ink-faint lg:block">
                 PDF · DOCX · TXT · MD<br />web pages · notes<br />free to try, no card
               </p>
 
@@ -153,7 +153,7 @@ export default function LandingPage() {
                     <h3 className="text-[1.3rem] leading-snug font-semibold tracking-tight">{m.title}</h3>
                     <p className="max-w-[38rem] font-serif text-[1.06rem] leading-[1.7] text-ink-soft">{m.body}</p>
                   </div>
-                  <p className="col-start-2 border-l border-guide pl-4 font-mono text-[0.72rem] leading-relaxed text-ink-faint lg:col-start-3 lg:mt-1.5">{m.spec}</p>
+                  <p className="col-start-2 border-l border-guide pl-4 font-mono text-label leading-relaxed text-ink-faint lg:col-start-3 lg:mt-1.5">{m.spec}</p>
                 </li>
               ))}
             </ol>
@@ -165,7 +165,7 @@ export default function LandingPage() {
             <div className="grid content-start gap-3">
               <h2 id="formats-title" className="text-[clamp(2rem,4vw,2.9rem)] leading-[1.05] font-semibold tracking-[-0.03em]">Feed it what you read</h2>
               <p className="text-ink-soft">Files are split into passages and indexed in seconds, with progress you can watch.</p>
-              <p className="font-mono text-[0.72rem] text-ink-faint">10 MB per file · 20 documents · 50 MB per workspace</p>
+              <p className="font-mono text-label text-ink-faint">10 MB per file · 20 documents · 50 MB per workspace</p>
             </div>
             <table className="w-full border-collapse text-left">
               <caption className="sr-only">Supported formats</caption>
@@ -189,13 +189,13 @@ export default function LandingPage() {
                 <li key={i} className="grid content-start gap-2 border-b border-rule py-6 sm:pr-8">
                   <Icon className="size-5 text-blue" aria-hidden="true" />
                   <h3 className="font-semibold">{title}</h3>
-                  <p className="text-[0.95rem] text-ink-soft">{body}</p>
+                  <p className="text-body-sm text-ink-soft">{body}</p>
                 </li>
               ))}
               <li className="grid content-start gap-2 border-b border-rule py-6">
                 <h3 className="font-semibold">Open source</h3>
-                <p className="text-[0.95rem] text-ink-soft">React 19, TypeScript, Express 5, MongoDB and Groq. Read the code, or run it yourself.</p>
-                <a href={REPO} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[0.95rem] font-medium text-blue hover:underline">View on GitHub <ArrowRight className="size-4" aria-hidden="true" /></a>
+                <p className="text-body-sm text-ink-soft">React 19, TypeScript, Express 5, MongoDB and Groq. Read the code, or run it yourself.</p>
+                <a href={REPO} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-body-sm font-medium text-blue hover:underline">View on GitHub <ArrowRight className="size-4" aria-hidden="true" /></a>
               </li>
             </ul>
           </div>
@@ -213,7 +213,7 @@ export default function LandingPage() {
           </div>
         </section>
       </main>
-      <footer className={`${SHEET} flex flex-wrap items-center gap-x-6 gap-y-2 py-8 font-mono text-[0.7rem] text-ink-faint`}>
+      <footer className={`${SHEET} flex flex-wrap items-center gap-x-6 gap-y-2 py-8 font-mono text-label text-ink-faint`}>
         <span>DocQuery · {new Date().getFullYear()}</span>
         <span>Sample documents in the demo are fictional.</span>
         <a href={REPO} target="_blank" rel="noreferrer" className="ml-auto hover:text-ink">github.com/SOHAIL-IQB/DocQuery</a>

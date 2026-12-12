@@ -68,7 +68,7 @@ export function PenUnderline({ children, delay = 0, className }: { children: Rea
 
 /** Proof-room keyboard key. */
 export const Kbd = ({ children }: { children: ReactNode }) => (
-  <kbd className="inline-grid h-5 min-w-5 place-items-center rounded-xs border border-rule-strong bg-paper px-1 font-mono text-[0.68rem] text-ink-faint">{children}</kbd>
+  <kbd className="inline-grid h-5 min-w-5 place-items-center rounded-xs border border-rule-strong bg-paper px-1 font-mono text-label text-ink-faint">{children}</kbd>
 );
 
 export function Spinner({ className }: { className?: string }) {
@@ -84,7 +84,7 @@ export const Skeleton = ({ className }: { className?: string }) => <div classNam
 
 /** The proofreader's "author's query" flag that marks every question. */
 export const QueryFlag = () => (
-  <span className="inline-grid h-6 place-items-center rounded-xs border border-blue/40 px-1 font-mono text-[0.625rem] font-semibold text-blue" title="Author’s query">
+  <span className="inline-grid h-6 place-items-center rounded-xs border border-blue/40 px-1 font-mono text-label font-semibold text-blue" title="Author’s query">
     AQ
   </span>
 );

@@ -14,7 +14,7 @@ function DemoNotice() {
   const { user, signOut } = useAuth();
   if (!user?.isDemo) return null;
   return (
-    <div className="flex shrink-0 flex-wrap items-center justify-center gap-x-2 border-b border-rule bg-blue-wash px-4 py-1.5 text-center text-[0.8125rem] text-ink-soft">
+    <div className="flex shrink-0 flex-wrap items-center justify-center gap-x-2 border-b border-rule bg-blue-wash px-4 py-1.5 text-center text-meta text-ink-soft">
       <span>Demo workspace with two sample documents (fictional data). It’s deleted after 24 hours.</span>
       <Link to="/signup" onClick={signOut} className="font-medium text-blue underline-offset-4 hover:underline">Create your own account</Link>
     </div>
@@ -39,6 +39,9 @@ export default function AppShell() {
 
   return (
     <AskProvider>
+      <a href="#main" className="sr-only z-[60] rounded-sm bg-ink px-3 py-2 text-sm text-paper focus:not-sr-only focus:fixed focus:top-2 focus:left-2">
+        Skip to content
+      </a>
       <div className="flex h-dvh flex-col overflow-hidden">
         <DemoNotice />
         <div className="relative flex min-h-0 flex-1">
@@ -65,7 +68,7 @@ export default function AppShell() {
             </D.Portal>
           </D.Root>
 
-          <main id="main" className="min-w-0 flex-1 bg-paper">
+          <main id="main" tabIndex={-1} className="min-w-0 flex-1 bg-paper outline-none">
             <Suspense fallback={<PageLoader />}>
               <Outlet />
             </Suspense>

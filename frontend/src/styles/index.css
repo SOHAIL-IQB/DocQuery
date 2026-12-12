@@ -51,6 +51,18 @@
   color-scheme: dark;
 }
 
+/* Type scale for UI text below the base size. 12px is the floor: nothing functional is set smaller. */
+@theme {
+  --text-label: 0.75rem;      /* 12px: mono labels, slugs, metrics */
+  --text-label--line-height: 1.45;
+  --text-meta: 0.8125rem;     /* 13px: secondary UI text */
+  --text-meta--line-height: 1.5;
+  --text-small: 0.875rem;     /* 14px: passages, compact body */
+  --text-small--line-height: 1.6;
+  --text-body-sm: 0.9375rem;  /* 15px: lists and panel ledes */
+  --text-body-sm--line-height: 1.6;
+}
+
 @theme inline {
   --color-paper: var(--paper);
   --color-paper-sunk: var(--paper-sunk);

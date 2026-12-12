@@ -68,7 +68,7 @@ export default function AuthPage({ mode }: { mode: 'signin' | 'signup' }) {
         <Link to="/" className="mb-8 flex justify-center" aria-label="DocQuery home"><Logo /></Link>
         <div className="crop-marks relative rounded-xs bg-paper-raised p-7 shadow-sheet sm:p-9">
           <h1 className="text-[1.6rem] leading-tight font-semibold tracking-tight">{isSignup ? 'Create your workspace' : 'Welcome back'}</h1>
-          <p className="mt-1.5 text-[0.92rem] text-ink-soft">{isSignup ? 'Free. Your documents stay private to your account.' : 'Sign in to your documents and chats.'}</p>
+          <p className="mt-1.5 text-body-sm text-ink-soft">{isSignup ? 'Free. Your documents stay private to your account.' : 'Sign in to your documents and chats.'}</p>
 
           <form ref={formRef} onSubmit={submit} noValidate className="mt-7 grid gap-4">
             {isSignup && (
@@ -82,7 +82,7 @@ export default function AuthPage({ mode }: { mode: 'signin' | 'signup' }) {
             <Field label="Password" error={errors.password} hint={isSignup ? 'At least 8 characters.' : undefined}>
               {(p) => <Input {...p} type="password" autoComplete={isSignup ? 'new-password' : 'current-password'} required value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} />}
             </Field>
-            {errors.form && <p role="alert" className="rounded-sm bg-red-wash px-3 py-2 text-[0.8125rem] text-red">{errors.form}</p>}
+            {errors.form && <p role="alert" className="rounded-sm bg-red-wash px-3 py-2 text-meta text-red">{errors.form}</p>}
             <Button type="submit" variant="primary" size="lg" disabled={busy !== null} className="mt-1 w-full justify-center">
               {busy === 'form' && <Spinner />} {isSignup ? 'Create account' : 'Sign in'}
             </Button>

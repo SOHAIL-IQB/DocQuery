@@ -101,7 +101,7 @@ export function Composer({ onSend, onStop, streaming, documents, scope, onScopeC
         onChange={(e) => setValue(e.target.value)}
         onKeyDown={onKeyDown}
         placeholder="Ask about your documents…"
-        className="block max-h-[220px] w-full resize-none bg-transparent px-4 pt-3.5 pb-1 text-[0.98rem] leading-relaxed outline-none"
+        className="block max-h-[220px] w-full resize-none bg-transparent px-4 pt-3.5 pb-1 text-body-sm leading-relaxed outline-none"
       />
       <div className="flex items-center gap-2 px-2 pb-2">
         <ScopePicker documents={documents} scope={scope} onScopeChange={onScopeChange} />

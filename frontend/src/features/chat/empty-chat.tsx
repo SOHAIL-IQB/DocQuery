@@ -40,7 +40,7 @@ export function EmptyChat({ documents, onAsk }: { documents: DocumentItem[]; onA
         <ul className="grid gap-px overflow-hidden rounded-md border border-rule bg-rule sm:grid-cols-2" aria-label="Suggested questions">
           {suggestions.map((q) => (
             <li key={q} className="bg-paper-raised">
-              <button type="button" onClick={() => onAsk(q)} className="group flex h-full w-full cursor-pointer items-start gap-2.5 p-4 text-left text-[0.92rem] transition-colors hover:bg-paper-sunk">
+              <button type="button" onClick={() => onAsk(q)} className="group flex h-full w-full cursor-pointer items-start gap-2.5 p-4 text-left text-body-sm transition-colors hover:bg-paper-sunk">
                 <CornerDownRight className="mt-0.5 size-4 shrink-0 text-blue transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                 {q}
               </button>
