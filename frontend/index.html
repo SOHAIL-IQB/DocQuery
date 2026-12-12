@@ -1,27 +1,24 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/docquery-favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="description" content="DocQuery AI — chat with your PDFs, Word documents and notes. Grounded answers with exact citations." />
-    <meta name="theme-color" content="#09090b" />
-    <meta property="og:title" content="DocQuery AI — Ask your documents anything" />
-    <meta property="og:description" content="Upload documents, ask questions, get grounded answers with citations." />
-    <title>DocQuery AI</title>
+    <meta name="description" content="DocQuery answers questions from your own documents and marks every claim with the passage and page it came from." />
+    <meta name="theme-color" content="#f7f9fa" />
+    <meta property="og:title" content="DocQuery — answers you can check" />
+    <meta property="og:description" content="Ask your PDFs, Word files, web pages and notes. Every claim links to its source passage." />
+    <title>DocQuery — answers you can check</title>
     <script>
       // Apply the saved theme before first paint to avoid a flash.
-      (function () {
-        try {
-          var t = localStorage.getItem('theme') || 'dark';
-          var dark = t === 'dark' || (t === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-          document.documentElement.classList.toggle('dark', dark);
-        } catch (e) {}
-      })();
+      try {
+        var t = localStorage.getItem('dq-theme') || 'light';
+        if (t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+      } catch (e) {}
     </script>
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
