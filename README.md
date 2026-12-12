@@ -1,162 +1,95 @@
-# DocQuery AI
+# DocQuery
 
-**Ask your documents anything.** Upload PDFs, Word files, text and Markdown — DocQuery finds the passages that matter and writes a clear, streamed answer with inline citations you can verify in one click.
+**Answers you can check.** Upload PDFs, Word files, web pages or notes, then ask questions. Each claim in the answer is marked with a numbered citation that opens the exact passage (and page) it came from, with the supporting sentence underlined.
 
-Built on a Retrieval-Augmented Generation (RAG) pipeline: local sentence embeddings for semantic search + Groq-hosted open models for fast, grounded answers.
+[Live app](https://docqueryai.vercel.app) · try the demo workspace, no sign-up needed
 
----
+![DocQuery answering a question with a cited source passage](docs/screenshot.png)
 
-## Highlights
+## What it does
 
-- **Cited answers** — every claim links to the exact passage it came from (`[1]`, `[2]` chips → full source viewer).
-- **Real-time streaming** — answers stream token-by-token over Server-Sent Events, with a Stop button.
-- **Follow-up aware** — recent conversation turns are sent along so “what about contractors?” just works.
-- **Scope control** — ask across your whole library, one document, or any hand-picked set.
-- **AI summaries & suggested questions** — generated for every upload and shown on the dashboard and new-chat screen.
-- **Live processing progress** — real percentage while a document is chunked and embedded.
-- **Command palette** (`⌘K` / `Ctrl K`), drag-and-drop anywhere, light / dark / system themes, fully responsive.
-- **Zero-config local dev** — no MongoDB install needed; a local database starts automatically.
+- **Cited answers, streamed.** Answers stream word by word over Server-Sent Events. Each `[n]` mark links to its source slip in the margin, which opens at the sentence that supports the claim.
+- **Hybrid search.** BM25 keyword scoring and MiniLM vector similarity are merged with Reciprocal Rank Fusion, so exact figures and names are found as reliably as paraphrases.
+- **Follow-ups that work.** "What about Q4?" is rewritten into a standalone query before searching.
+- **Live pipeline.** The stage line shows rewriting → searching → writing as it happens; document indexing progress is pushed live.
+- **Fast repeats.** Semantic answer cache (cosine ≥ 0.97 within the same scope and library version), query-embedding cache and an in-memory per-user corpus. Local measurements: search 2–9 ms, first word about 0.9 s, cached repeat about 1 ms.
+- **Many sources.** PDF (page-aware), DOCX, TXT, Markdown, a web page by URL (SSRF-protected fetch) or a pasted note.
+- **Passage search.** `⌘K` searches every passage instantly, without calling the model.
+- **Share and export.** Read-only public links that can be revoked at once; Markdown export that quotes the evidence for each cited source.
+- **Insights.** Activity, latency, cache hit rate, feedback and most-cited documents.
+- **Demo workspace.** One click creates a workspace with two fictional sample documents; it is deleted after 24 hours.
 
-## Tech stack
+## Stack
 
 | Layer | Tech |
 | --- | --- |
-| Frontend | React 19, Vite 7, **Tailwind CSS v4**, **shadcn/ui-style components on Radix UI**, Motion, Sonner, cmdk, Lucide, Geist font |
-| Backend | Node.js, Express 5, Mongoose 9, JWT + bcrypt, Multer, Helmet, express-rate-limit |
-| AI | `Xenova/all-MiniLM-L6-v2` embeddings (runs locally on the server via Transformers.js), Groq `openai/gpt-oss-120b` for generation (automatic fallback if a model is retired) |
-| Search | MongoDB Atlas `$vectorSearch` when available, automatic fallback to in-app cosine similarity |
+| Frontend | React 19, TypeScript, Vite 7, Tailwind CSS v4, TanStack Query, React Router, Radix UI, cmdk |
+| Backend | Node.js ≥ 22.18 running TypeScript natively (no build step), Express 5, Mongoose 9, zod, pino |
+| AI | `Xenova/all-MiniLM-L6-v2` embeddings on the server (Transformers.js); Groq `openai/gpt-oss-120b` for answers and `gpt-oss-20b` for rewriting, with automatic fallback |
+| Tests | `node:test` with in-memory MongoDB (backend), Vitest + Testing Library (frontend), GitHub Actions |
 
-## Quick start
+## Run it locally
 
-Requires **Node.js 20+**.
+Requires **Node.js 22.18 or newer**. No MongoDB install is needed: in development a local database starts automatically (data in `backend/.data`).
 
 ```bash
 git clone https://github.com/SOHAIL-IQB/DocQuery.git
 cd DocQuery
-npm run setup        # installs root, backend and frontend dependencies
+npm run setup
 cp backend/.env.example backend/.env
-npm run dev          # starts API on :5001 and web app on :5173
+npm run dev
 ```
 
-Open http://localhost:5173.
+The API runs on `:5001` and the web app on `http://localhost:5173`. Add a free `GROQ_API_KEY` to `backend/.env` for written answers; without one, answers quote the best passages.
 
-With no `MONGO_URI` set, the backend starts a local MongoDB automatically (first run downloads it, ~80 MB) and stores data in `backend/.data/`.
-
-### Turn on AI answers
-
-Add a free Groq key to `backend/.env` (on the same line as the variable name):
-
-```env
-GROQ_API_KEY=gsk_...
-```
-
-Without a key the app still works end-to-end, but answers show the most relevant passages instead of an AI-written response.
-
-### Environment variables (`backend/.env`)
-
-| Variable | Default | Purpose |
-| --- | --- | --- |
-| `PORT` | `5001` | API port |
-| `MONGO_URI` | *(empty → local DB)* | MongoDB connection string. **Required in production.** |
-| `JWT_SECRET` | dev secret | **Required in production.** Long random string. |
-| `GROQ_API_KEY` | — | Enables AI-written answers, summaries and suggested questions |
-| `GROQ_MODEL` | `openai/gpt-oss-120b` | Any Groq chat model. If it is retired, the app falls back to `gpt-oss-120b` → `gpt-oss-20b` → `qwen3.8-27b`. |
-| `VECTOR_SEARCH` | `auto` | `auto`, `atlas` or `local` |
-| `CLIENT_URLS` | — | Extra comma-separated origins allowed by CORS |
-
-Frontend: `VITE_API_BASE_URL` (defaults to `/api` in development, proxied to the backend).
-
-### Atlas vector index (optional, for large libraries)
-
-Create a Vector Search index named `vector_index` on the `documentchunks` collection:
-
-```json
-{
-  "fields": [
-    { "type": "vector", "path": "embedding", "numDimensions": 384, "similarity": "cosine" },
-    { "type": "filter", "path": "userId" }
-  ]
-}
-```
-
-If the index is missing, search falls back to in-app cosine similarity automatically.
-
-## How it works
-
-1. **Upload** — file is validated (type, 10 MB/file, 50 MB & 20 docs per user) and saved; the API responds immediately.
-2. **Extract** — text is pulled from PDF (`pdf-parse`), DOCX (`mammoth`), TXT or Markdown.
-3. **Chunk** — split into ~1,000-character passages on paragraph/sentence boundaries with 200 characters of overlap.
-4. **Embed** — passages are embedded in batches with MiniLM (384-d, normalized) and stored with their document.
-5. **Summarize** — the LLM writes a short summary and three starter questions.
-6. **Ask** — the question is embedded, the top passages are retrieved (max 4 per document for diversity), and the LLM answers using only those numbered excerpts, citing them inline. The response streams back over SSE.
-
-## API
-
-| Method | Route | Description |
-| --- | --- | --- |
-| POST | `/api/auth/register` · `/api/auth/login` | Create account / sign in |
-| GET | `/api/auth/me` | Current user |
-| GET · POST | `/api/documents` · `/api/documents/upload` | List / upload documents |
-| GET · PATCH · DELETE | `/api/documents/:id` · `/:id/rename` · `/:id` | Read / rename / delete |
-| GET · POST | `/api/chat` · `/api/chat/create` | List / create conversations |
-| POST | `/api/chat/message/stream` | Ask a question (Server-Sent Events) |
-| POST | `/api/chat/message` | Ask a question (single JSON response) |
-| GET · PATCH · DELETE | `/api/chat/:id` · `/:id/rename` · `/:id` | History / rename / delete |
-| GET | `/api/users/analytics` | Dashboard stats |
-| PATCH · POST · DELETE | `/api/users/profile` · `/change-password` · `/account` | Account management |
-
-## Project structure
-
-```text
-backend/
-├── config/        # DB connection (Atlas or auto-started local MongoDB)
-├── controllers/   # auth, documents (background processing), chat (SSE), users
-├── middleware/    # auth, uploads & quotas, rate limits, error handling
-├── models/        # User, Document, DocumentChunk, Chat, Message
-├── routes/
-├── services/      # ragService — retrieval, prompting, streaming, summaries
-└── utils/         # embeddings, chunking, text extraction, Groq client
-
-frontend/src/
-├── components/
-│   ├── ui/        # shadcn-style primitives (button, dialog, dropdown, command…)
-│   ├── layout/    # app shell, sidebar, command palette, route guards
-│   ├── chat/      # message, markdown + citations, composer, scope picker
-│   └── documents/ # document cards, upload dropzone
-├── context/       # auth, theme, workspace (documents + chats)
-├── lib/           # API client (axios + SSE stream), utils
-└── pages/         # Landing, Auth, Dashboard, Chat, Settings
-```
-
-## Testing
-
-```bash
-npm test
-```
-
-Runs 62 backend tests (Node's built-in test runner) against the real Express app, an in-memory MongoDB and the real embedding model — no network or API key needed. They cover:
-
-- **Auth** — validation, duplicate/racing sign-ups, case-insensitive login, expired/forged tokens, brute-force limiting
-- **Documents** — real PDF/DOCX/TXT/MD extraction, non-ASCII names, type/size/count/storage limits, isolation between users, cleanup when deleted mid-processing
-- **Chat** — SSE event order, persistence, scoping, cross-user isolation, greetings, stop/abort, rate limiting
-- **Accounts** — analytics, profile, password change, full cascade on account deletion
-- **Units** — chunking, text extraction (including a regression test for PDF parsing during model load), citation normalization, ObjectId validation (malformed IDs return 404 before any query runs)
-
-## Scripts
-
-| Command | What it does |
+| Script | What it does |
 | --- | --- |
-| `npm run setup` | Install all dependencies |
-| `npm run dev` | Run API and web app together |
-| `npm run build` | Production build of the frontend |
-| `npm test` | Run the backend test suite |
-| `npm run lint` | Lint the frontend |
-| `npm start` | Start the API in production mode |
+| `npm run dev` | API and web app with reload |
+| `npm test` | Backend and frontend test suites |
+| `npm run check` | Lint, type-check, tests and production build (what CI runs) |
 
-## Author
+### Environment (`backend/.env`)
 
-**Sohail Iqbal**
+| Variable | Needed | Notes |
+| --- | --- | --- |
+| `MONGO_URI` | production | Leave empty in development for the built-in local database |
+| `JWT_SECRET` | production | Any long random string |
+| `GROQ_API_KEY` | for written answers | [console.groq.com/keys](https://console.groq.com/keys) |
+| `GROQ_MODEL`, `GROQ_FAST_MODEL` | no | Model overrides |
+| `CLIENT_URLS` | no | Extra comma-separated CORS origins |
+| `LOG_LEVEL` | no | `trace` … `silent` |
+
+The frontend reads `VITE_API_BASE_URL` at build time. In development it defaults to `/api`, which Vite proxies to the API.
+
+## How an answer is made
+
+1. **Rewrite.** A follow-up question is turned into a standalone query by the fast model.
+2. **Retrieve.** The question is embedded (cached), scored against the user's in-memory corpus by cosine and BM25, fused with RRF, and capped per document for diversity.
+3. **Check the cache.** A semantically identical earlier question in the same scope returns its stored answer immediately.
+4. **Write.** The top passages go to the model with numbered labels; the answer streams back and invalid citation numbers are dropped.
+5. **Save.** The message stores its sources, timings and suggested follow-ups.
+
+## Project layout
+
+```
+backend/src
+  ai/          embeddings, LLM client with fallback
+  rag/         extract, chunker, bm25, corpus, retrieve, prompt, answer cache, evidence, answer
+  modules/     auth, account, documents, events, chats, messages, search, shared, demo
+  lib/ middleware/ models/ config/
+frontend/src
+  app/         router, providers
+  features/    landing, auth, chat, library, insights, settings, shared, shell
+  components/  ui primitives (button, dialog, field, proof marks)
+  lib/ hooks/ styles/
+```
+
+API responses use one shape: `{ data }` on success and `{ error: { code, message, details? } }` on failure.
+
+## Limits
+
+Per account: 20 documents, 10 MB per file, 50 MB in total, 400 passages per document, 4,000 characters per question.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT

@@ -52,4 +52,7 @@ export function citedIndices(content: string, count: number): Set<number> {
 }
 
 /** Turns [1] into a link Markdown can render, leaving real links like [text](url) alone. */
-export const linkCitations = (text: string) => text.replace(/\[(\d{1,2})\](?!\()/g, '[$1](#cite-$1)');
+/** Turns [n] marks into in-page links. Also maps the model's narrow no-break spaces and
+ * non-breaking hyphens (in answers saved before the API normalised them) to plain ones. */
+export const linkCitations = (text: string) =>
+  text.replace(/[\u00A0\u2007\u202F]/g, ' ').replace(/[\u2010\u2011]/g, '-').replace(/\[(\d{1,2})\](?!\()/g, '[$1](#cite-$1)');

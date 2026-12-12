@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
+import { normalizeModelText } from '../src/ai/llm.ts';
 import { isPrivateAddress } from '../src/lib/safe-fetch.ts';
 import { toMarkdown } from '../src/modules/chats/chats.service.ts';
 import { cacheAnswer, findCachedAnswer } from '../src/rag/answer-cache.ts';
@@ -176,3 +177,9 @@ describe('chat export', () => {
   });
 });
 
+
+describe('normalizeModelText', () => {
+  it('maps typographic spaces and hyphens to plain ones', () => {
+    assert.equal(normalizeModelText('one\u2011time stipend of\u202F$1,200 within 60\u00A0days'), 'one-time stipend of $1,200 within 60 days');
+  });
+});

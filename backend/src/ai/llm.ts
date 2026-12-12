@@ -61,11 +61,18 @@ const params = (model: string, o: CompletionOptions) => ({
   ...(model.startsWith('openai/gpt-oss') ? { reasoning_effort: 'low' as const } : {}),
 });
 
+/**
+ * The models like typographic spacing: narrow no-break spaces before figures ("60\u202Fdays") and
+ * non-breaking hyphens. Many fonts draw U+202F almost zero-width, and both break plain-text matching
+ * (evidence, export, search), so model text is mapped to plain spaces and hyphens on the way in.
+ */
+export const normalizeModelText = (text: string) => text.replace(/[\u00A0\u2007\u202F]/g, ' ').replace(/[\u2010\u2011]/g, '-');
+
 export async function complete(o: CompletionOptions): Promise<string> {
   const res = await withFallback(o.fast ? 'fast' : 'main', (model) =>
     client!.chat.completions.create(params(model, o), { signal: o.signal }),
   );
-  return res.choices[0]?.message?.content ?? '';
+  return normalizeModelText(res.choices[0]?.message?.content ?? '');
 }
 
 export async function* streamCompletion(o: CompletionOptions): AsyncGenerator<string> {
@@ -74,7 +81,7 @@ export async function* streamCompletion(o: CompletionOptions): AsyncGenerator<st
   );
   for await (const part of stream) {
     const delta = part.choices[0]?.delta?.content;
-    if (delta) yield delta;
+    if (delta) yield normalizeModelText(delta);
   }
 }
 

@@ -64,7 +64,7 @@ function Passage({ text, answer, open }: { text: string; answer: string; open: b
   const { sentences, best } = useMemo(() => findEvidence(plainText(text), answer), [text, answer]);
   const from = open || best < 1 ? 0 : best;
   return (
-    <p className={cn('px-2.5 pb-2.5 font-serif text-small leading-relaxed text-ink-soft whitespace-pre-line', !open && 'line-clamp-3')}>
+    <p className={cn('mx-2.5 mb-2.5 font-serif text-small leading-relaxed text-ink-soft whitespace-pre-line', !open && 'line-clamp-3')}>
       {from > 0 && '… '}
       {sentences.slice(from).map((sentence, i) =>
         i + from === best ? (

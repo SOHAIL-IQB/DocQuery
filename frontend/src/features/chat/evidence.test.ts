@@ -67,4 +67,7 @@ describe('linkCitations', () => {
   it('turns [n] into citation links but leaves markdown links alone', () => {
     expect(linkCitations('See [1] and [docs](https://x.y) [12].')).toBe('See [1](#cite-1) and [docs](https://x.y) [12](#cite-12).');
   });
+  it('replaces the model\'s narrow no-break spaces and hyphens', () => {
+    expect(linkCitations('one\u2011time stipend of\u202F$1,200 within 60\u202Fdays[1]')).toBe('one-time stipend of $1,200 within 60 days[1](#cite-1)');
+  });
 });
