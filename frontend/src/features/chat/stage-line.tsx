@@ -18,7 +18,7 @@ export function StageLine({ stage, sourceCount }: { stage: Stage | null; sourceC
         const done = i < current;
         const now = i === current;
         return (
-          <span key={s.id} className={cn('inline-flex items-center gap-1.5', now && 'text-ink', done && 'text-ok')}>
+          <span key={s.id} className={cn('inline-flex items-center gap-1.5', now && 'text-ink', done && 'text-blue')}>
             {done ? <Check className="size-3.5" aria-hidden="true" /> : now ? <Spinner className="size-3.5 text-red" /> : <span className="size-1.5 rounded-full bg-rule-strong" aria-hidden="true" />}
             {s.label}
             {s.id === 'searching' && done && sourceCount > 0 && <span className="text-ink-faint">· {sourceCount} found</span>}

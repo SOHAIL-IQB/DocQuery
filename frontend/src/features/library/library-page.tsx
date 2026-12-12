@@ -150,11 +150,16 @@ export default function LibraryPage() {
             <tbody>
               {documents!.map((d) => (
                 <tr key={d._id} className="group border-b border-rule transition-colors hover:bg-paper-sunk/60">
-                  <td className="max-w-0 py-3 pr-3">
+                  {/* w-full + max-w-0: the name column takes the free width, even when the header row is visually hidden. */}
+                  <td className="w-full max-w-0 py-3 pr-3">
                     <button type="button" onClick={() => setParams({ doc: d._id })} className="block w-full cursor-pointer truncate text-left text-body-sm font-medium hover:text-blue">
                       {d.fileName}
                     </button>
-                    <span className="mt-0.5 block truncate text-meta text-ink-faint sm:hidden">{docKind(d)} · {d.status === 'Ready' ? plural(d.chunkCount ?? 0, 'passage') : d.status}</span>
+                    {d.status === 'Ready' ? (
+                      <span className="mt-0.5 block truncate text-meta text-ink-faint sm:hidden">{docKind(d)} · {plural(d.chunkCount ?? 0, 'passage')}</span>
+                    ) : (
+                      <span className="mt-1 block sm:hidden"><Status doc={d} /></span>
+                    )}
                     {d.summary && <span className="mt-0.5 hidden truncate text-meta text-ink-faint sm:block">{d.summary}</span>}
                   </td>
                   <td className="hidden py-3 pr-6 font-mono text-label whitespace-nowrap text-ink-soft tabular md:table-cell">

@@ -45,7 +45,7 @@ function Feedback({ message }: { message: Message }) {
   return (
     <>
       <Tooltip label="Helpful">
-        <Button size="icon-sm" variant="ghost" aria-label="Helpful" aria-pressed={value === 1} onClick={() => send(value === 1 ? 0 : 1)} className={cn(value === 1 && 'text-ok')}>
+        <Button size="icon-sm" variant="ghost" aria-label="Helpful" aria-pressed={value === 1} onClick={() => send(value === 1 ? 0 : 1)} className={cn(value === 1 && 'text-blue')}>
           <ThumbsUp />
         </Button>
       </Tooltip>

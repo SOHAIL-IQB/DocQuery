@@ -88,10 +88,10 @@ function Nav() {
   );
 }
 
-/** Non-photo-blue layout guides behind the hero galley, plus crop marks at its corners. */
+/** Non-photo-blue layout guides behind the stacked hero (on wide screens the proof sheet carries its own). */
 function Guides() {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden lg:block">
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden lg:block xl:hidden">
       <div className={`${SHEET} h-full`}>
         <div className={`${GALLEY_GRID} h-full`}>
           <div />
@@ -115,25 +115,26 @@ export default function LandingPage() {
         <section className="relative border-y border-rule bg-paper-raised py-14 sm:py-20" aria-labelledby="hero-title">
           <Guides />
           <div className={`${SHEET} relative`}>
-            <div className={`${GALLEY_GRID} gap-y-10`}>
-              <div className="hidden lg:block" />
-              <div className="col-span-2 grid gap-6 lg:col-span-1">
-                <h1 id="hero-title" className="text-[clamp(2.75rem,7vw,5.4rem)] leading-[0.98] font-semibold tracking-[-0.035em]">
+            {/* Stacked below xl. From xl the headline and ask sit in the left margin and the proof takes the main column. */}
+            <div className={`${GALLEY_GRID} gap-y-10 xl:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] xl:gap-x-16 xl:gap-y-8`}>
+              <div className="hidden lg:block xl:hidden" />
+              <div className="col-span-2 grid gap-6 lg:col-span-1 xl:col-start-1 xl:row-start-1 xl:self-start">
+                <h1 id="hero-title" className="text-[clamp(2.75rem,7vw,5.4rem)] leading-[0.98] font-semibold tracking-[-0.035em] xl:text-[4.25rem]">
                   Answers you can <PenUnderline delay={500}>check</PenUnderline>.
                 </h1>
-                <p className="max-w-[34rem] text-[1.15rem] leading-relaxed text-ink-soft">
+                <p className="max-w-[34rem] text-[1.15rem] leading-relaxed text-ink-soft xl:text-body-sm">
                   DocQuery reads your PDFs, Word files, web pages and notes, then answers questions in plain language. Every claim is marked with the passage it came from, down to the page.
                 </p>
               </div>
-              <p className="hidden self-end font-mono text-label leading-relaxed text-ink-faint lg:block">
+              <p className="hidden self-end font-mono text-label leading-relaxed text-ink-faint lg:block xl:hidden">
                 PDF · DOCX · TXT · MD<br />web pages · notes<br />free to try, no card
               </p>
 
-              <div className="flex justify-start pt-3 lg:justify-end"><QueryFlag /></div>
-              <div className="min-w-0"><AskDemo id="hero-ask" /></div>
-              <div className="hidden lg:block" />
+              <div className="flex justify-start pt-3 lg:justify-end xl:hidden"><QueryFlag /></div>
+              <div className="min-w-0 xl:col-start-1 xl:row-start-2"><AskDemo id="hero-ask" /></div>
+              <div className="hidden lg:block xl:hidden" />
 
-              <div className="col-span-2 border-t border-dashed border-guide lg:col-span-3" aria-hidden="true" />
+              <div className="col-span-2 border-t border-dashed border-guide lg:col-span-3 xl:hidden" aria-hidden="true" />
               <ProofDemo />
             </div>
           </div>

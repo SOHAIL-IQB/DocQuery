@@ -25,7 +25,6 @@
   --red-strong: oklch(0.5 0.2 27);
   --red-wash: oklch(0.95 0.03 28);
   --on-red: oklch(0.99 0.004 28);
-  --ok: oklch(0.52 0.12 160);
   --shadow-sheet: 0 1px 2px oklch(0.3 0.03 250 / 0.06), 0 12px 32px -12px oklch(0.3 0.03 250 / 0.14);
   color-scheme: light;
 }
@@ -46,7 +45,6 @@
   --red-strong: oklch(0.64 0.18 29);
   --red-wash: oklch(0.28 0.05 28);
   --on-red: oklch(0.16 0.02 28);
-  --ok: oklch(0.74 0.12 160);
   --shadow-sheet: 0 1px 2px oklch(0 0 0 / 0.3), 0 16px 40px -16px oklch(0 0 0 / 0.6);
   color-scheme: dark;
 }
@@ -79,7 +77,6 @@
   --color-red-strong: var(--red-strong);
   --color-red-wash: var(--red-wash);
   --color-on-red: var(--on-red);
-  --color-ok: var(--ok);
   --font-sans: 'Schibsted Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
   --font-serif: 'Source Serif 4 Variable', ui-serif, Georgia, serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', monospace;
@@ -89,6 +86,29 @@
   --shadow-sheet: var(--shadow-sheet);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* Crop marks: four corner marks drawn just outside the sheet, as on a printer's proof.
+   A utility so it takes variants (sm:crop-marks, xl:crop-marks). The host needs position: relative. */
+@utility crop-marks {
+  &::before {
+    --crop: 14px;
+    --o: calc(var(--crop) + 6px);
+    --mark: linear-gradient(var(--guide), var(--guide));
+    content: '';
+    position: absolute;
+    inset: calc(-1 * var(--o));
+    pointer-events: none;
+    background:
+      var(--mark) left 0 top var(--o) / var(--crop) 1px no-repeat,
+      var(--mark) left var(--o) top 0 / 1px var(--crop) no-repeat,
+      var(--mark) right 0 top var(--o) / var(--crop) 1px no-repeat,
+      var(--mark) right var(--o) top 0 / 1px var(--crop) no-repeat,
+      var(--mark) left 0 bottom var(--o) / var(--crop) 1px no-repeat,
+      var(--mark) left var(--o) bottom 0 / 1px var(--crop) no-repeat,
+      var(--mark) right 0 bottom var(--o) / var(--crop) 1px no-repeat,
+      var(--mark) right var(--o) bottom 0 / 1px var(--crop) no-repeat;
+  }
 }
 
 @layer base {
@@ -201,15 +221,6 @@
     animation: caret-blink 1s steps(1) infinite;
   }
   .galley.is-streaming > :is(ul, ol):last-child::after { content: none; }
-
-  /* Crop marks drawn at the four corners of a sheet. */
-  .crop-marks {
-    --crop: 14px;
-    --crop-gap: 6px;
-    background:
-      linear-gradient(var(--guide), var(--guide)) left calc(-1 * var(--crop-gap)) top 0 / 1px var(--crop) no-repeat,
-      linear-gradient(var(--guide), var(--guide)) left 0 top calc(-1 * var(--crop-gap)) / var(--crop) 1px no-repeat;
-  }
 
   /* Pen strokes that draw themselves on. */
   .pen-stroke {

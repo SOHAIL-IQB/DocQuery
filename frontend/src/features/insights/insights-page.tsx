@@ -86,7 +86,7 @@ export default function InsightsPage() {
               <Panel title="Conversations">
                 <Ledger rows={[{ label: 'Chats', value: String(data.totals.chats) }, { label: 'Questions', value: String(data.totals.questions) }]} />
                 <div className="flex items-center gap-4 pt-1 text-sm text-ink-soft">
-                  <span className="inline-flex items-center gap-1.5"><ThumbsUp className="size-4 text-ok" aria-hidden="true" /> {data.feedback.up} helpful</span>
+                  <span className="inline-flex items-center gap-1.5"><ThumbsUp className="size-4 text-blue" aria-hidden="true" /> {data.feedback.up} helpful</span>
                   <span className="inline-flex items-center gap-1.5"><ThumbsDown className="size-4 text-red" aria-hidden="true" /> {data.feedback.down} not helpful</span>
                 </div>
               </Panel>

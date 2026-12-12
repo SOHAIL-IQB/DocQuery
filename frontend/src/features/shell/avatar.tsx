@@ -2,7 +2,9 @@ import { cn } from '@/lib/utils';
 
 /** Eight ink-and-paper avatar plates; ids match the API's avatar1…avatar8. */
 export const AVATARS = ['avatar1', 'avatar2', 'avatar3', 'avatar4', 'avatar5', 'avatar6', 'avatar7', 'avatar8'] as const;
-const FILLS = ['var(--red)', 'var(--blue)', 'var(--ink)', 'oklch(0.62 0.12 160)', 'oklch(0.66 0.14 70)', 'oklch(0.55 0.15 300)', 'oklch(0.6 0.1 200)', 'oklch(0.5 0.08 30)'];
+// Shades of the three inks only (red, blue, black). Fixed values, not theme tokens: --ink turns
+// near-white in the dark theme and would swallow the white initials.
+const FILLS = ['oklch(0.56 0.205 28)', 'oklch(0.5 0.13 245)', 'oklch(0.25 0.012 255)', 'oklch(0.42 0.16 27)', 'oklch(0.38 0.09 250)', 'oklch(0.45 0.015 255)', 'oklch(0.46 0.08 230)', 'oklch(0.5 0.17 35)'];
 
 export function Avatar({ name, avatar, className }: { name: string; avatar: string; className?: string }) {
   const i = Math.max(0, AVATARS.indexOf(avatar as (typeof AVATARS)[number]));

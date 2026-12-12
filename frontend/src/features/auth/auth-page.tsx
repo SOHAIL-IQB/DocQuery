@@ -66,7 +66,7 @@ export default function AuthPage({ mode }: { mode: 'signin' | 'signup' }) {
     <main className="grid min-h-dvh place-items-center bg-paper-sunk px-4 py-10">
       <div className="w-full max-w-[26rem]">
         <Link to="/" className="mb-8 flex justify-center" aria-label="DocQuery home"><Logo /></Link>
-        <div className="crop-marks relative rounded-xs bg-paper-raised p-7 shadow-sheet sm:p-9">
+        <div className="relative rounded-xs sm:crop-marks bg-paper-raised p-6 shadow-sheet sm:p-9">
           <h1 className="text-[1.6rem] leading-tight font-semibold tracking-tight">{isSignup ? 'Create your workspace' : 'Welcome back'}</h1>
           <p className="mt-1.5 text-body-sm text-ink-soft">{isSignup ? 'Free. Your documents stay private to your account.' : 'Sign in to your documents and chats.'}</p>
 

@@ -131,17 +131,14 @@ function ScriptView({ index, root, onMarked }: ScriptViewProps) {
             <DemoText text={text} streaming={phase === 'type'} />
           </div>
         )}
-        <p className={cn('font-mono text-label text-ink-faint tabular transition-opacity duration-500', phase === 'marked' ? 'opacity-100' : 'opacity-0')}>
-          search {formatMs(script.metrics.retrievalMs)} · first word {formatMs(script.metrics.firstTokenMs)} · total {formatMs(script.metrics.totalMs)} · measured on a local run
-        </p>
       </div>
-      <ol className="col-start-2 mt-2 grid content-start gap-2 lg:col-start-3 lg:mt-0" aria-label="Sources">
+      <ol className="col-start-2 mt-2 grid min-w-0 content-start gap-2 lg:col-start-3 lg:mt-0 xl:row-span-2" aria-label="Sources">
         {showSources &&
           script.sources.map((s, i) => (
             <li
               key={i}
               data-slip={i + 1}
-              className="animate-[rise-in_420ms_var(--ease-out-expo)] rounded-sm border border-rule bg-paper-raised p-3 shadow-sheet"
+              className="min-w-0 animate-[rise-in_420ms_var(--ease-out-expo)] rounded-sm border border-rule bg-paper-raised p-3 shadow-sheet"
               style={{ animationDelay: `${i * 90}ms`, animationFillMode: 'backwards' }}
             >
               <p className="flex items-baseline gap-2 text-meta font-medium">
@@ -169,6 +166,7 @@ export function ProofDemo() {
   const [hovering, setHovering] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const onMarked = useCallback(() => setMarked(true), []);
+  const { metrics } = DEMO_SCRIPTS[index]!;
   const next = useCallback(() => {
     setMarked(false);
     setIndex((i) => (i + 1) % DEMO_SCRIPTS.length);
@@ -186,12 +184,13 @@ export function ProofDemo() {
       ref={root}
       role="region"
       aria-label="Replay of real DocQuery answers over the sample documents"
-      className="relative col-span-2 grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-3 sm:grid-cols-[3rem_minmax(0,1fr)] lg:col-span-3 lg:grid-cols-subgrid lg:gap-x-10"
+      className="relative col-span-2 grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-3 sm:grid-cols-[3rem_minmax(0,1fr)] lg:col-span-3 lg:grid-cols-subgrid lg:gap-x-10 xl:crop-marks xl:col-span-1 xl:col-start-2 xl:row-span-2 xl:row-start-1 xl:grid-cols-[2.5rem_minmax(0,1fr)_14rem] xl:gap-x-6 xl:grid-rows-[auto_1fr_auto] xl:border xl:border-rule xl:bg-paper xl:px-7 xl:pt-7 xl:pb-4 xl:shadow-sheet"
       onMouseEnter={() => setHovering(true)}
       onMouseLeave={() => setHovering(false)}
     >
       <ScriptView key={index} index={index} root={root} onMarked={onMarked} />
-      <div className="col-span-2 col-start-1 mt-5 flex items-center gap-1 lg:col-span-1 lg:col-start-2">
+      {/* Slug line at the foot of the galley: controls, then the measured timings for this example. */}
+      <div className="col-span-2 col-start-1 mt-5 flex flex-wrap items-center gap-x-1 gap-y-2 lg:col-span-1 lg:col-start-2 xl:col-span-3 xl:col-start-1 xl:border-t xl:border-dashed xl:border-guide xl:pt-3">
         <button type="button" onClick={() => setPaused((p) => !p)} className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-sm px-2 text-meta text-ink-faint hover:bg-paper-sunk hover:text-ink" aria-pressed={paused}>
           {paused ? <Play className="size-3.5" aria-hidden="true" /> : <Pause className="size-3.5" aria-hidden="true" />}
           {paused ? 'Resume replay' : 'Pause replay'}
@@ -199,7 +198,9 @@ export function ProofDemo() {
         <button type="button" onClick={next} className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-sm px-2 text-meta text-ink-faint hover:bg-paper-sunk hover:text-ink">
           <SkipForward className="size-3.5" aria-hidden="true" /> Next example
         </button>
-        <span className="ml-auto font-mono text-label text-ink-faint tabular">{index + 1}/{DEMO_SCRIPTS.length}</span>
+        <span className="ml-auto font-mono text-label text-ink-faint tabular" title="Measured on a local run">
+          galley {index + 1}/{DEMO_SCRIPTS.length} · search {formatMs(metrics.retrievalMs)} · first word {formatMs(metrics.firstTokenMs)} · total {formatMs(metrics.totalMs)}
+        </span>
       </div>
     </div>
   );
