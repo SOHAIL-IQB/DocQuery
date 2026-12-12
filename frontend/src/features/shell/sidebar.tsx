@@ -57,7 +57,7 @@ function AccountMenu() {
   return (
     <Menu>
       <MenuTrigger asChild>
-        <button type="button" className="flex w-full cursor-pointer items-center gap-2.5 rounded-sm p-2 text-left transition-colors hover:bg-paper-sunk">
+        <button type="button" aria-label={`${user.name}, account menu`} className="flex w-full cursor-pointer items-center gap-2.5 rounded-sm p-2 text-left transition-colors hover:bg-paper-sunk">
           <Avatar name={user.name} avatar={user.avatar} />
           <span className="min-w-0 flex-1">
             <span className="block truncate text-[0.8125rem] font-medium">{user.name}</span>
@@ -91,7 +91,7 @@ export function Sidebar({ onNavigate, onSearch }: { onNavigate?: () => void; onS
         </Button>
         <button type="button" onClick={onSearch} className="flex h-9 cursor-pointer items-center gap-2 rounded-sm px-3 text-sm text-ink-soft transition-colors hover:bg-paper-sunk hover:text-ink">
           <Search className="size-4" aria-hidden="true" /> Search
-          <span className="ml-auto flex gap-0.5"><Kbd>⌘</Kbd><Kbd>K</Kbd></span>
+          <span className="ml-auto flex gap-0.5 pointer-coarse:hidden"><Kbd>⌘</Kbd><Kbd>K</Kbd></span>
         </button>
       </div>
       <nav aria-label="Workspace" className="grid gap-px px-2">

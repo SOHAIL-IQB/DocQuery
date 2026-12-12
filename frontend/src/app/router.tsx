@@ -49,6 +49,7 @@ export const router = createBrowserRouter([
         element: page(<AppShell />),
         children: [
           { index: true, element: page(<ChatPage />) },
+          { path: 'chat', element: <Navigate to="/app" replace /> },
           { path: 'chat/:chatId', element: page(<ChatPage />) },
           { path: 'library', element: page(<LibraryPage />) },
           { path: 'insights', element: page(<InsightsPage />) },

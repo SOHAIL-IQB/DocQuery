@@ -1,5 +1,5 @@
 import { ArrowRight } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { Button } from '@/components/ui/button';
 import { Field, Input } from '@/components/ui/field';
@@ -18,6 +18,12 @@ export default function AuthPage({ mode }: { mode: 'signin' | 'signup' }) {
   const [errors, setErrors] = useState<Errors>({});
   const [busy, setBusy] = useState<'form' | 'demo' | null>(null);
   const isSignup = mode === 'signup';
+  const formRef = useRef<HTMLFormElement>(null);
+
+  // After a failed submit, take the user to the first field that needs fixing.
+  useEffect(() => {
+    formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+  }, [errors]);
 
   useEffect(() => {
     document.title = `${isSignup ? 'Create account' : 'Sign in'} · DocQuery`;
@@ -25,6 +31,12 @@ export default function AuthPage({ mode }: { mode: 'signin' | 'signup' }) {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    // Catch the obvious mistakes without a round trip (the server checks again).
+    const missing: Errors = {};
+    if (!form.email.trim()) missing.email = 'Email is required.';
+    if (!form.password) missing.password = 'Password is required.';
+    else if (isSignup && form.password.length < 8) missing.password = 'Use at least 8 characters.';
+    if (Object.keys(missing).length) return setErrors(missing);
     setBusy('form');
     setErrors({});
     try {
@@ -58,7 +70,7 @@ export default function AuthPage({ mode }: { mode: 'signin' | 'signup' }) {
           <h1 className="text-[1.6rem] leading-tight font-semibold tracking-tight">{isSignup ? 'Create your workspace' : 'Welcome back'}</h1>
           <p className="mt-1.5 text-[0.92rem] text-ink-soft">{isSignup ? 'Free. Your documents stay private to your account.' : 'Sign in to your documents and chats.'}</p>
 
-          <form onSubmit={submit} noValidate className="mt-7 grid gap-4">
+          <form ref={formRef} onSubmit={submit} noValidate className="mt-7 grid gap-4">
             {isSignup && (
               <Field label="Name (optional)" error={errors.name}>
                 {(p) => <Input {...p} autoComplete="name" maxLength={50} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />}
@@ -67,7 +79,7 @@ export default function AuthPage({ mode }: { mode: 'signin' | 'signup' }) {
             <Field label="Email" error={errors.email}>
               {(p) => <Input {...p} type="email" autoComplete="email" required autoFocus value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />}
             </Field>
-            <Field label="Password" error={errors.password} hint={isSignup ? 'At least 6 characters.' : undefined}>
+            <Field label="Password" error={errors.password} hint={isSignup ? 'At least 8 characters.' : undefined}>
               {(p) => <Input {...p} type="password" autoComplete={isSignup ? 'new-password' : 'current-password'} required value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} />}
             </Field>
             {errors.form && <p role="alert" className="rounded-sm bg-red-wash px-3 py-2 text-[0.8125rem] text-red">{errors.form}</p>}

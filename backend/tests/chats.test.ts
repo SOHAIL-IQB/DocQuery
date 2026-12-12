@@ -87,6 +87,8 @@ describe('chat management', () => {
     assert.equal(shared.body.data.chat.title, 'Travel rules');
     assert.equal(shared.body.data.messages.length, 2);
     assert.equal(shared.body.data.chat.userId, undefined);
+    // Revoking must take effect at once: no shared or long-lived caching of the public view.
+    assert.equal(shared.headers.get('cache-control'), 'private, no-cache');
 
     const exported = await api('GET', `/chats/${chatId}/export`, { token });
     assert.match(exported.headers.get('content-disposition') ?? '', /Travel-rules\.md/);

@@ -36,7 +36,10 @@ export default function SharedChatPage() {
           <div className="grid gap-4"><Skeleton className="h-8 w-1/2" /><Skeleton className="h-32 max-w-2xl" /></div>
         ) : (
           <>
-            <h1 className="mb-10 max-w-3xl text-[1.75rem] leading-tight font-semibold tracking-tight sm:pl-[3.75rem]">{data.chat.title}</h1>
+            {/* The title defaults to the first question; only show it when the chat was renamed. */}
+            <h1 className={data.chat.title.trim() === data.messages[0]?.content.trim() ? 'sr-only' : 'mb-10 max-w-3xl text-[1.75rem] leading-tight font-semibold tracking-tight sm:pl-[3.75rem]'}>
+              {data.chat.title}
+            </h1>
             <div className="grid gap-10">
               {data.messages.map((m) =>
                 m.role === 'user' ? <QuestionRow key={m._id} content={m.content} /> : <AnswerRow key={m._id} message={m} onAsk={() => {}} isLast={false} busy={false} readOnly />,

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { isPrivateAddress } from '../src/lib/safe-fetch.ts';
+import { toMarkdown } from '../src/modules/chats/chats.service.ts';
 import { cacheAnswer, findCachedAnswer } from '../src/rag/answer-cache.ts';
 import { buildBm25, scoreBm25, tokenize } from '../src/rag/bm25.ts';
 import { chunkPages, chunkText } from '../src/rag/chunker.ts';
@@ -137,3 +138,41 @@ describe('security helpers', () => {
     assert.equal(resolveMimeType('image/png', 'photo.png'), null);
   });
 });
+
+describe('chat export', () => {
+  it('lists only cited sources, with location and the quoted passage', () => {
+    const md = toMarkdown('Stipend', [
+      { role: 'user', content: 'What is the stipend?' },
+      {
+        role: 'assistant',
+        content: 'A one-time payment of $1,200 [2].',
+        sources: [
+          { fileName: 'Policy.md', chunkIndex: 0, chunkText: 'Unrelated passage.' },
+          { fileName: 'Policy.pdf', page: 4, chunkIndex: 3, chunkText: 'New employees receive a one-time\n stipend of $1,200.' },
+        ],
+      },
+    ]);
+    assert.match(md, /\[2\] Policy\.pdf \(page 4, passage 4\)/);
+    assert.match(md, /> New employees receive a one-time stipend of \$1,200\./);
+    assert.doesNotMatch(md, /> Unrelated/);
+    assert.doesNotMatch(md, /Unrelated passage/);
+    assert.doesNotMatch(md, /\[1\] Policy\.md/);
+  });
+
+  it('quotes the sentence that supports the answer, not the start of the passage', () => {
+    const md = toMarkdown('ARR', [
+      {
+        role: 'assistant',
+        content: 'ARR reached $18.4 million [1].',
+        sources: [{ fileName: 'Report.md', chunkIndex: 0, chunkText: '# Aurora report\nPrepared for leadership. **Annual recurring revenue reached $18.4 million**, up 14%.' }],
+      },
+    ]);
+    assert.match(md, /> Annual recurring revenue reached \$18\.4 million, up 14%\./);
+  });
+
+  it('omits the sources block when an answer cites nothing', () => {
+    const md = toMarkdown('Hi', [{ role: 'assistant', content: 'I could not find that in your documents.', sources: [{ fileName: 'a.md', chunkText: 'x' }] }]);
+    assert.doesNotMatch(md, /Sources/);
+  });
+});
+

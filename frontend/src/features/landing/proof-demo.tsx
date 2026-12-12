@@ -65,6 +65,9 @@ function DemoText({ text, streaming }: { text: string; streaming: boolean }) {
             </span>
           );
         }
+        // Mid-stream a bold run may be open ("**up to 30"): show the open part as bold already.
+        const open = part.indexOf('**');
+        if (open >= 0) return <span key={i}>{part.slice(0, open)}<strong>{part.slice(open + 2).replace(/\*+$/, '')}</strong></span>;
         return part.replace(/\*+$/, '');
       })}
       </p>

@@ -15,7 +15,7 @@ const profileSchema = z.object({
 });
 const passwordSchema = z.object({
   currentPassword: z.string().min(1, 'Enter your current password.'),
-  newPassword: z.string().min(6, 'New password must be at least 6 characters.').max(128),
+  newPassword: z.string().min(8, 'Use at least 8 characters.').max(128),
 });
 
 export const accountRoutes = Router();

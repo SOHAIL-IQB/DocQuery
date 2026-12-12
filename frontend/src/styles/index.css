@@ -231,7 +231,8 @@
   from { opacity: 0; }
 }
 @keyframes sheet-in {
-  from { opacity: 0; transform: translate(-50%, calc(-50% + 8px)) scale(0.985); }
+  /* Only the lift: centring uses the separate `translate` property, which this must not repeat. */
+  from { opacity: 0; transform: translateY(8px) scale(0.985); }
 }
 @keyframes pop-in {
   from { opacity: 0; transform: translateY(-4px) scale(0.98); }

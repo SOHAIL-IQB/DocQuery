@@ -19,8 +19,16 @@ describe('findEvidence', () => {
     const { sentences, best } = findEvidence(plainText(POLICY), answer);
     expect(sentences[best]).toContain('$1,200');
   });
+  it('prefers the row with the cited figures over a header full of labels', () => {
+    const table = plainText('| Metric | Q2 2026 | Q3 2026 | Change |\n|---|---|---|---|\n| ARR | $16.1M | $18.4M | +14% |\n| Paying customers | 1,240 | 1,385 | +145 |');
+    const { sentences, best } = findEvidence(table, 'ARR rose 14% in Q3 2026, from $16.1 M to $18.4 million [4].');
+    expect(sentences[best]).toMatch(/^ARR/);
+  });
   it('returns -1 when no sentence is a convincing match', () => {
     expect(findEvidence(POLICY, 'Completely unrelated words here').best).toBe(-1);
+  });
+  it('does not split on decimal points or abbreviations without a following space', () => {
+    expect(findEvidence('Revenue was $18.4M in Q3. Churn fell.', 'x').sentences).toEqual(['Revenue was $18.4M in Q3. ', 'Churn fell.']);
   });
   it('keeps the whitespace between sentences so text can be rejoined', () => {
     const { sentences } = findEvidence('First line.\n\nSecond line. Third.', 'x');
@@ -31,6 +39,18 @@ describe('findEvidence', () => {
 describe('plainText', () => {
   it('strips markdown emphasis, headings, bullets and links', () => {
     expect(plainText('## Title\n**Bold** and `code`\n- item\n[docs](https://x.y)')).toBe('Title\nBold and code\n• item\ndocs');
+  });
+});
+
+describe('plainText wrapped lines', () => {
+  it('joins a sentence wrapped across lines but keeps real line breaks', () => {
+    expect(plainText('New employees receive a one-time\n stipend of $1,200.\nAfter that, $300 a year.')).toBe('New employees receive a one-time stipend of $1,200.\nAfter that, $300 a year.');
+  });
+});
+
+describe('plainText tables', () => {
+  it('reads table rows as plain lines and drops the rule', () => {
+    expect(plainText('| Metric | Q2 | Q3 |\n|---|---|---|\n| ARR | $16.1M | $18.4M |')).toBe('Metric · Q2 · Q3\nARR · $16.1M · $18.4M');
   });
 });
 

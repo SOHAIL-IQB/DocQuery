@@ -88,8 +88,8 @@ function Password() {
       }}
     >
       <Field label="Current password">{(p) => <Input {...p} type="password" autoComplete="current-password" required value={form.currentPassword} onChange={(e) => setForm({ ...form, currentPassword: e.target.value })} />}</Field>
-      <Field label="New password" error={error} hint="At least 6 characters.">
-        {(p) => <Input {...p} type="password" autoComplete="new-password" minLength={6} required value={form.newPassword} onChange={(e) => setForm({ ...form, newPassword: e.target.value })} />}
+      <Field label="New password" error={error} hint="At least 8 characters.">
+        {(p) => <Input {...p} type="password" autoComplete="new-password" minLength={8} required value={form.newPassword} onChange={(e) => setForm({ ...form, newPassword: e.target.value })} />}
       </Field>
       <Button type="submit" disabled={busy} className="justify-self-start">{busy && <Spinner />} Change password</Button>
     </form>
