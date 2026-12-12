@@ -12,9 +12,12 @@ const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)'
 function useLeaders(container: React.RefObject<HTMLDivElement | null>, active: boolean, key: string) {
   const [paths, setPaths] = useState<string[]>([]);
   useLayoutEffect(() => {
-    const root = container.current;
-    if (!root || !active) return;
+    if (!active) return;
+    // The parent's ref is attached after this child's layout effect on first mount,
+    // so resolve the root inside measure, and measure again on the next frame.
     const measure = () => {
+      const root = container.current;
+      if (!root) return;
       if (!window.matchMedia('(min-width: 1024px)').matches) return setPaths([]);
       const box = root.getBoundingClientRect();
       const rings = [...root.querySelectorAll<HTMLElement>('[data-answer] [aria-label^="Source "]')];
@@ -43,8 +46,14 @@ function useLeaders(container: React.RefObject<HTMLDivElement | null>, active: b
     };
     measure();
     const ro = new ResizeObserver(measure);
-    ro.observe(root);
-    return () => ro.disconnect();
+    const frame = requestAnimationFrame(() => {
+      measure();
+      if (container.current) ro.observe(container.current);
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      ro.disconnect();
+    };
   }, [container, active, key]);
   return active ? paths : [];
 }
@@ -79,20 +88,22 @@ interface ScriptViewProps {
   index: number;
   root: React.RefObject<HTMLDivElement | null>;
   onMarked: () => void;
+  /** Open already marked: the first proof a visitor sees is a finished one. */
+  instant: boolean;
 }
 
 /** One example's timeline: question, search, typesetting, then marks. Keyed by index so state starts fresh. */
-function ScriptView({ index, root, onMarked }: ScriptViewProps) {
+function ScriptView({ index, root, onMarked, instant }: ScriptViewProps) {
   const script = DEMO_SCRIPTS[index]!;
   const tokens = script.answer.split(/(?<=\s)/);
-  const [phase, setPhase] = useState<Phase>(() => (reducedMotion() ? 'marked' : 'ask'));
+  const [phase, setPhase] = useState<Phase>(() => (instant || reducedMotion() ? 'marked' : 'ask'));
   const [words, setWords] = useState(0);
 
   useEffect(() => {
-    if (reducedMotion()) return onMarked();
+    if (instant || reducedMotion()) return onMarked();
     const timers = [setTimeout(() => setPhase('search'), 450), setTimeout(() => setPhase('type'), script.rewrite ? 1700 : 1150)];
     return () => timers.forEach(clearTimeout);
-  }, [script.rewrite, onMarked]);
+  }, [instant, script.rewrite, onMarked]);
 
   useEffect(() => {
     if (phase !== 'type') return;
@@ -167,7 +178,9 @@ export function ProofDemo() {
   const root = useRef<HTMLDivElement>(null);
   const onMarked = useCallback(() => setMarked(true), []);
   const { metrics } = DEMO_SCRIPTS[index]!;
+  const [first, setFirst] = useState(true);
   const next = useCallback(() => {
+    setFirst(false);
     setMarked(false);
     setIndex((i) => (i + 1) % DEMO_SCRIPTS.length);
   }, []);
@@ -175,7 +188,8 @@ export function ProofDemo() {
   // Hold the finished proof, then move on.
   useEffect(() => {
     if (!marked || paused || hovering || reducedMotion()) return;
-    const t = setTimeout(next, 4200);
+    // Long enough to read the finished proof before the next one is set.
+    const t = setTimeout(next, 8000);
     return () => clearTimeout(t);
   }, [marked, paused, hovering, next]);
 
@@ -184,11 +198,11 @@ export function ProofDemo() {
       ref={root}
       role="region"
       aria-label="Replay of real DocQuery answers over the sample documents"
-      className="relative col-span-2 grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-3 sm:grid-cols-[3rem_minmax(0,1fr)] lg:col-span-3 lg:grid-cols-subgrid lg:gap-x-10 xl:crop-marks xl:col-span-1 xl:col-start-2 xl:row-span-2 xl:row-start-1 xl:grid-cols-[2.5rem_minmax(0,1fr)_14rem] xl:gap-x-6 xl:grid-rows-[auto_1fr_auto] xl:border xl:border-rule xl:bg-paper xl:px-7 xl:pt-7 xl:pb-4 xl:shadow-sheet"
+      className="relative col-span-2 grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-3 sm:grid-cols-[3rem_minmax(0,1fr)] lg:col-span-3 lg:grid-cols-subgrid lg:gap-x-10 xl:crop-marks xl:col-span-1 xl:col-start-2 xl:row-span-2 xl:row-start-1 xl:self-start xl:grid-cols-[2.5rem_minmax(0,1fr)_14rem] xl:gap-x-6 xl:grid-rows-[auto_1fr_auto] xl:border xl:border-rule xl:bg-paper xl:px-7 xl:pt-7 xl:pb-4 xl:shadow-sheet"
       onMouseEnter={() => setHovering(true)}
       onMouseLeave={() => setHovering(false)}
     >
-      <ScriptView key={index} index={index} root={root} onMarked={onMarked} />
+      <ScriptView key={index} index={index} root={root} onMarked={onMarked} instant={first} />
       {/* Slug line at the foot of the galley: controls, then the measured timings for this example. */}
       <div className="col-span-2 col-start-1 mt-5 flex flex-wrap items-center gap-x-1 gap-y-2 lg:col-span-1 lg:col-start-2 xl:col-span-3 xl:col-start-1 xl:border-t xl:border-dashed xl:border-guide xl:pt-3">
         <button type="button" onClick={() => setPaused((p) => !p)} className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-sm px-2 text-meta text-ink-faint hover:bg-paper-sunk hover:text-ink" aria-pressed={paused}>

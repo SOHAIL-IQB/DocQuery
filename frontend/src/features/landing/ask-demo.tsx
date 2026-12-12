@@ -37,13 +37,13 @@ export function AskDemo({ id, compact }: { id: string; compact?: boolean }) {
   };
 
   return (
-    <div className="grid min-w-0 gap-3">
+    <div className="@container grid min-w-0 gap-3">
       <form
         onSubmit={(e) => {
           e.preventDefault();
           void ask(question);
         }}
-        className="flex min-w-0 rounded-sm border border-ink/80 bg-paper-raised p-1 shadow-sheet transition-colors focus-within:border-blue focus-within:ring-2 focus-within:ring-blue/20"
+        className="flex min-w-0 flex-col gap-1 rounded-sm border border-ink/80 bg-paper-raised p-1 shadow-sheet transition-colors focus-within:border-blue focus-within:ring-2 focus-within:ring-blue/20 @[24rem]:flex-row @[24rem]:gap-0"
       >
         <label htmlFor={id} className="sr-only">Ask the sample documents a question</label>
         <input
@@ -53,10 +53,10 @@ export function AskDemo({ id, compact }: { id: string; compact?: boolean }) {
           maxLength={300}
           size={1}
           placeholder="How many days can I work from abroad?"
-          className="min-w-0 flex-1 bg-transparent px-3 text-[1rem] outline-none"
+          className="min-h-11 min-w-0 flex-1 bg-transparent px-3 text-[1rem] outline-none"
           disabled={busy}
         />
-        <Button type="submit" variant="primary" size={compact ? 'md' : 'lg'} disabled={busy}>
+        <Button type="submit" variant="primary" size={compact ? 'md' : 'lg'} disabled={busy} className="justify-center">
           {busy ? <Spinner /> : null}
           {busy ? 'Opening…' : 'Ask'}
           {!busy && <ArrowRight />}
