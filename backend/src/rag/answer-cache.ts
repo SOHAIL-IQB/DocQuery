@@ -1,6 +1,7 @@
 import { LRUCache } from 'lru-cache';
 import { dot } from '../ai/embeddings.ts';
 import type { Source } from '../models/message.ts';
+import { tokenize } from './bm25.ts';
 
 interface Entry {
   question: string;
@@ -15,7 +16,9 @@ interface Entry {
 const SIMILARITY = 0.97;
 const PER_USER = 40;
 const cache = new LRUCache<string, Entry[]>({ max: 1000, ttl: 6 * 60 * 60 * 1000 });
-const normalize = (q: string) => q.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+/** Key terms in a stable order: "What was the ARR in Q3?" and "ARR in Q3 — what was it" share a key. */
+const normalize = (q: string) => [...new Set(tokenize(q))].sort().join(' ');
+const numbers = (key: string) => key.split(' ').filter((t) => /\d/.test(t)).join(' ');
 
 /**
  * Semantic answer cache: a question that means the same thing as an earlier one, asked over
@@ -24,7 +27,7 @@ const normalize = (q: string) => q.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' '
 export function findCachedAnswer(userId: string, scope: string, version: number, question: string, vec: Float32Array) {
   const key = normalize(question);
   return cache.get(userId)?.find(
-    (e) => e.scope === scope && e.version === version && (e.question === key || dot(e.vec, vec) >= SIMILARITY),
+    (e) => e.scope === scope && e.version === version && (e.question === key || (numbers(e.question) === numbers(key) && dot(e.vec, vec) >= SIMILARITY)),
   );
 }
 

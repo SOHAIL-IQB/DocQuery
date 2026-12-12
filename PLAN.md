@@ -58,6 +58,7 @@ measured, fully tested in the browser.
   `PATCH /messages/:id` `{ feedback: -1|0|1 }`
 - **Search**: `GET /search?q=&documentIds=` → instant passage search (no LLM)
 - **Shared**: `GET /shared/:shareId` (public, read-only chat)
+- Chat list cursor = `<updatedAt ISO>_<id>` (opaque to the client; pass back `nextCursor`). Upload field name is `file`.
 - Malformed ObjectIds → 404 before any query.
 
 ## Backend layout (`backend/`)
@@ -99,8 +100,8 @@ tests/      setup.ts helpers.ts + *.test.ts (node:test, in-memory Mongo, no netw
 - [x] 1. Audit current code, create branch `redesign/v2`
 - [x] 2. Backend foundation (TS config, env, logger, errors, validate, cache, events, sse, db, safe-fetch, models, ai/*)
 - [x] 3. RAG engine (extract, chunker, bm25, corpus, retrieve, prompt/citations, answer-cache, enrich, answer)
-- [ ] 4. Middleware + modules: auth, account, documents (+ingest, url, note), events, chats, messages, search, shared, demo; app.ts/server.ts; delete old JS
-- [ ] 5. Backend tests (unit + integration), typecheck, `npm audit`, speed check
+- [x] 4. Middleware + modules: auth, account, documents (+ingest, url, note), events, chats, messages, search, shared, demo; app.ts/server.ts; delete old JS
+- [x] 5. Backend tests (unit + integration), typecheck, `npm audit`, speed check
 - [ ] 6. Frontend: design direction (impeccable) + TS foundation (tokens, api client, query client, router)
 - [ ] 7. Frontend: landing, auth, app shell
 - [ ] 8. Frontend: chat, library, insights, settings, shared page
@@ -111,3 +112,4 @@ tests/      setup.ts helpers.ts + *.test.ts (node:test, in-memory Mongo, no netw
 ## Progress log
 - 2026-12-12 — Step 1 done. Backend deps installed (TS 7, zod 4, pino, lru-cache, linkedom, readability, mongodb-memory-server 12 — 0 vulns). Written: config/, lib/, models/, ai/, rag/{extract,chunker,bm25,corpus}.
 - 2026-12-12 — Steps 2–3 done and type-checked: hybrid retrieval, semantic answer cache, query rewriting, follow-ups, insights, answer pipeline (`rag/answer.ts`).
+- 2026-12-12 — Steps 4–5 done. All modules, app/server, demo workspace (2 sample docs, vectors cached per process). Old JS backend deleted. 37/37 tests (`npm test`, ~5 s), 0 vulns. Live check: retrieval 2–9 ms, first token ~0.9 s, cached repeat 1 ms. NOTE: old frontend is incompatible with the new API until steps 6–8 are done — do not merge before then.

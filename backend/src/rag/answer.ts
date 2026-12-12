@@ -63,6 +63,7 @@ export async function answerQuestion(input: AnswerInput): Promise<AnswerResult> 
   }
 
   emit({ type: 'status', stage: 'searching' });
+  const searchStarted = performance.now();
   const [corpus, queryVec] = await Promise.all([loadCorpus(userId), embedQuery(query)]);
   const scope = documentIds.length ? [...documentIds].sort().join(',') : 'all';
   const isStandalone = !history.length || query !== question;
@@ -81,9 +82,13 @@ export async function answerQuestion(input: AnswerInput): Promise<AnswerResult> 
   }
 
   const sources = hybridSearch(corpus, queryVec, query, { documentIds });
-  const retrievalMs = elapsed();
+  const retrievalMs = Math.round(performance.now() - searchStarted);
   if (!sources.length) return reply(NO_CONTEXT_ANSWER, [], { query, retrievalMs });
-  if (!llmEnabled) return reply(extractiveAnswer(sources), sources, { query, retrievalMs });
+  if (!llmEnabled) {
+    const answer = extractiveAnswer(sources);
+    if (isStandalone) cacheAnswer(userId, { question: query, vec: queryVec, scope, version: corpus.version, answer, sources, followUps: [] });
+    return reply(answer, sources, { query, retrievalMs });
+  }
 
   emit({ type: 'sources', sources });
   emit({ type: 'status', stage: 'generating' });
