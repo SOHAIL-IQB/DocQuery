@@ -97,8 +97,8 @@ tests/      setup.ts helpers.ts + *.test.ts (node:test, in-memory Mongo, no netw
 
 ## Steps
 - [x] 1. Audit current code, create branch `redesign/v2`
-- [ ] 2. Backend foundation (TS config, env, logger, errors, validate, cache, events, sse, db, safe-fetch, models, ai/*) — *files written, not yet type-checked*
-- [ ] 3. RAG engine (extract, chunker, bm25, corpus ✅ written; retrieve, prompt/citations, answer-cache, enrich, answer — todo)
+- [x] 2. Backend foundation (TS config, env, logger, errors, validate, cache, events, sse, db, safe-fetch, models, ai/*)
+- [x] 3. RAG engine (extract, chunker, bm25, corpus, retrieve, prompt/citations, answer-cache, enrich, answer)
 - [ ] 4. Middleware + modules: auth, account, documents (+ingest, url, note), events, chats, messages, search, shared, demo; app.ts/server.ts; delete old JS
 - [ ] 5. Backend tests (unit + integration), typecheck, `npm audit`, speed check
 - [ ] 6. Frontend: design direction (impeccable) + TS foundation (tokens, api client, query client, router)
@@ -110,3 +110,4 @@ tests/      setup.ts helpers.ts + *.test.ts (node:test, in-memory Mongo, no netw
 
 ## Progress log
 - 2026-12-12 — Step 1 done. Backend deps installed (TS 7, zod 4, pino, lru-cache, linkedom, readability, mongodb-memory-server 12 — 0 vulns). Written: config/, lib/, models/, ai/, rag/{extract,chunker,bm25,corpus}.
+- 2026-12-12 — Steps 2–3 done and type-checked: hybrid retrieval, semantic answer cache, query rewriting, follow-ups, insights, answer pipeline (`rag/answer.ts`).
