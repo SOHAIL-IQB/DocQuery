@@ -1,5 +1,6 @@
-# Monthly, grouped version updates so dependency PRs stay few and reviewable.
-# Security updates still arrive as soon as an advisory is published.
+# Monthly, grouped minor and patch updates so dependency PRs stay few and safe to merge.
+# Major versions of npm packages are skipped: they can change behaviour and are upgraded
+# deliberately instead. Security updates still arrive as soon as an advisory is published.
 version: 2
 updates:
   - package-ecosystem: npm
@@ -7,11 +8,17 @@ updates:
     schedule: { interval: monthly }
     groups:
       minor-and-patch: { update-types: [minor, patch] }
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
   - package-ecosystem: npm
     directory: /frontend
     schedule: { interval: monthly }
     groups:
       minor-and-patch: { update-types: [minor, patch] }
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }
