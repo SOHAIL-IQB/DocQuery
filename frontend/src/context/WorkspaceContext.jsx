@@ -46,7 +46,10 @@ export function WorkspaceProvider({ children }) {
     }
   }, [])
 
+  // Initial load. Both refreshers only set state after their request resolves, so this
+  // cannot cascade renders; the rule cannot see past the `await` inside them.
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     refreshDocuments()
     refreshChats()
   }, [refreshDocuments, refreshChats])
