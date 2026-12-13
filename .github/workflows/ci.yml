@@ -27,7 +27,7 @@ jobs:
           cache: npm
           cache-dependency-path: backend/package-lock.json
       # The tests use the real embedding model and an in-memory MongoDB; keep both downloads between runs.
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: |
             ~/.cache/mongodb-binaries
