@@ -4,7 +4,7 @@
   "description": "DocQuery API: Express and MongoDB service that indexes documents and answers questions with cited passages.",
   "main": "server.js",
   "scripts": {
-    "test": "node --test --test-concurrency=2 tests/",
+    "test": "node --test --test-concurrency=2 tests/*.test.js",
     "dev": "nodemon server.js",
     "start": "node server.js"
   },
