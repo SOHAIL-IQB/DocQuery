@@ -29,4 +29,10 @@ export default defineConfig([
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
     },
   },
+  {
+    // shadcn-style UI primitives and context modules export helpers (variants, hooks) beside
+    // their components by design; that only affects hot reload, so the rule is off for them.
+    files: ['src/components/ui/**/*.{js,jsx}', 'src/context/**/*.{js,jsx}'],
+    rules: { 'react-refresh/only-export-components': 'off' },
+  },
 ])

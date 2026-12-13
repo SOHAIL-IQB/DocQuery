@@ -1,7 +1,9 @@
 {
-  "name": "frontend",
+  "name": "docquery-web",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "DocQuery web app: React interface for uploading documents and asking questions with cited answers.",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",

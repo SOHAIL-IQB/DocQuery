@@ -1,8 +1,16 @@
 # DocQuery AI
 
+[![CI](https://github.com/SOHAIL-IQB/DocQuery/actions/workflows/ci.yml/badge.svg)](https://github.com/SOHAIL-IQB/DocQuery/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Node 20+](https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white)
+
 **Ask your documents anything.** Upload PDFs, Word files, text and Markdown — DocQuery finds the passages that matter and writes a clear, streamed answer with inline citations you can verify in one click.
 
 Built on a Retrieval-Augmented Generation (RAG) pipeline: local sentence embeddings for semantic search + Groq-hosted open models for fast, grounded answers.
+
+**Live demo:** [docqueryai.vercel.app](https://docqueryai.vercel.app)
+
+![DocQuery landing page](docs/screenshot.png)
 
 ---
 
@@ -64,7 +72,7 @@ Without a key the app still works end-to-end, but answers show the most relevant
 | `VECTOR_SEARCH` | `auto` | `auto`, `atlas` or `local` |
 | `CLIENT_URLS` | — | Extra comma-separated origins allowed by CORS |
 
-Frontend: `VITE_API_BASE_URL` (defaults to `/api` in development, proxied to the backend).
+Frontend (optional): `VITE_API_BASE_URL`. Defaults to `/api` in development (Vite proxies it to the backend) and to the hosted API in production builds. See [`frontend/.env.example`](frontend/.env.example).
 
 ### Atlas vector index (optional, for large libraries)
 
@@ -151,7 +159,21 @@ Runs 62 backend tests (Node's built-in test runner) against the real Express app
 | `npm run build` | Production build of the frontend |
 | `npm test` | Run the backend test suite |
 | `npm run lint` | Lint the frontend |
+| `npm run check` | Lint, test and build: run this before opening a pull request |
 | `npm start` | Start the API in production mode |
+
+## Deployment
+
+| Part | Host | Settings |
+| --- | --- | --- |
+| API (`backend/`) | [Render](https://render.com) web service | Root `backend`, start command `npm start`; set `MONGO_URI`, `JWT_SECRET`, `GROQ_API_KEY`, `CLIENT_URLS` |
+| Web app (`frontend/`) | [Vercel](https://vercel.com) | Root `frontend`, Vite preset; `vercel.json` rewrites routes to the SPA |
+
+Every push to `main` redeploys both. GitHub Actions runs the tests, lint and build on every pull request.
+
+## Contributing
+
+Issues and pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). Please report security problems privately as described in [SECURITY.md](SECURITY.md).
 
 ## Author
 

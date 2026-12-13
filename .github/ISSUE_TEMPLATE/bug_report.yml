@@ -1,0 +1,33 @@
+name: Bug report
+description: Something in DocQuery doesn't work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Upload a PDF with …
+        2. Ask "…"
+        3. …
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: Live site or local setup, plus browser and OS.
+      placeholder: docqueryai.vercel.app, Chrome 131, macOS
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error messages or logs
+      description: Browser console or server output, if any. Remove tokens and personal data first.
+      render: text

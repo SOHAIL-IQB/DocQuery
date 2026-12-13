@@ -1,16 +1,28 @@
 {
-  "name": "backend",
+  "name": "docquery-api",
   "version": "1.0.0",
-  "description": "DocQuery AI API — Express + MongoDB RAG backend",
+  "description": "DocQuery API: Express and MongoDB service that indexes documents and answers questions with cited passages.",
   "main": "server.js",
   "scripts": {
-    "test": "node --test --test-concurrency=2 tests/",
+    "test": "node --test --test-concurrency=2 tests/*.test.js",
     "dev": "nodemon server.js",
     "start": "node server.js"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": [
+    "rag",
+    "retrieval-augmented-generation",
+    "express",
+    "mongodb",
+    "embeddings",
+    "groq"
+  ],
+  "author": "Sohail Iqbal",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SOHAIL-IQB/DocQuery.git"
+  },
+  "private": true,
   "type": "commonjs",
   "dependencies": {
     "@huggingface/transformers": "^4.3.2",
@@ -30,7 +42,7 @@
     "pdf-parse": "^2.4.5"
   },
   "devDependencies": {
-    "mongodb-memory-server": "^11.3.0",
+    "mongodb-memory-server": "^12.0.0",
     "nodemon": "^3.1.14"
   },
   "nodemonConfig": {
